@@ -6,7 +6,7 @@ See what your Claude agents are doing, as a pixel art ocean. Krill in suits are 
 
 *The pictures show sample data. The dashboard speaks Cantonese and English. It was called Claude agents dashboard until version 0.8.0.*
 
-**Latest version: 0.15.2.** See [what's new](CHANGELOG.md).
+**Latest version: 0.16.0.** See [what's new](CHANGELOG.md).
 
 ## Try it in a minute
 
@@ -29,7 +29,7 @@ To see it in the Claude app, on your phone, or with your scheduled tasks and cha
 | **Characters** | Who is who in the food chain |
 | **Help** | How to connect, what the characters mean, and fixes |
 
-**Settings**, at the top of every page, holds the language, day or night, and who stops the work: a shark or, if you find that too much, a submarine.
+**Settings**, at the top of every page, holds the language, day or night, and who stops the work: a shark or, if you find that too much, a submarine. It also has a **wild mode** with adult humour, a cartoon Wall Street party in the office. It is off unless you turn it on.
 
 ### Dashboard
 
@@ -56,8 +56,8 @@ The office is one of four floors, joined by stairs. Pick a floor, and those abov
 
 - **Hospital**, on top: a bed and a screen with the health of each project, and its doctor. Doctors take the stairs to the office to talk with their team. Pick one to read its advice.
 - **Office**: today's work. Bosses and agents who have finished walk about and chat. Those at work, or waiting for you, stay at their desks.
-- **Homes**: a project without news for a day walks home. A scheduled task waits here between two runs. They sleep, and play with their little ones, who are only there for fun and stand for nothing.
-- **Under the ice**: projects without news for two weeks, or for longer than the pace you chose, and scheduled tasks that were paused and have missed two runs, after at least a week.
+- **Homes**: a project without news for a day walks home. A scheduled task waits here between two runs. They sleep in small houses around a park, where they picnic, chat and play with their little ones. The park and the little ones are only there for fun and stand for nothing.
+- **Under the ice**, frozen into blocks of ice until you pick them: projects without news for two weeks, or for longer than the pace you chose, and scheduled tasks that were paused and have missed two runs, after at least a week.
 
 **Did you do it?** A scheduled task can remind you, but Claude cannot see whether you did your part. So after each run the first page asks, for up to three days and about three tasks at most:
 
@@ -144,7 +144,7 @@ A chat that says nothing for 30 minutes shows as quiet.
 
 A phone cannot reach your computer. In the Claude app on your computer, open the dashboard and turn on **Phone sync** at the bottom of the first page. The same dashboard on your phone then shows the same characters, charts and suggestions. It updates while the dashboard is open on the computer.
 
-Who you fired, your stars, suggestions, characters, who you woke, the pace of each project, your answers about scheduled tasks, the shark or the submarine, and day or night are the same everywhere. The local page and the Claude app share them through a small file on your computer, `~/.claude/dashboard-choices.json`, even without phone sync. The Claude app passes them on to your phone. A change can take about 30 seconds to arrive. The language is chosen on each device.
+Who you fired, your stars, suggestions, characters, who you woke, the pace of each project, your answers about scheduled tasks, the shark or the submarine, wild mode, and day or night are the same everywhere. The local page and the Claude app share them through a small file on your computer, `~/.claude/dashboard-choices.json`, even without phone sync. The Claude app passes them on to your phone. A change can take about 30 seconds to arrive. The language is chosen on each device.
 
 It saves the titles of projects, conversations and agents, with up to 100 projects that rest at home or under the ice, their states, health, the doctor's report and your choices in your artifact's database. Requests, replies, folders and commands are left out, but a conversation without a title shows the start of its first message. Turning it off deletes everything it saved.
 

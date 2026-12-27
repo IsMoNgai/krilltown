@@ -2,6 +2,20 @@
 
 The newest version is at the top. Versions are numbered `major.minor.patch`: patch for fixes, minor for new features, major when you have to set something up again. Until 1.0.0, some parts have not been tried on every system; see [Limits](https://github.com/IsMoNgai/krilltown/blob/main/README.md#limits).
 
+## 0.16.0 (2026-12-28)
+
+Close and reopen the Claude app after updating, and start the live page again if you use it.
+
+### Added
+- The homes have a park in the middle, with a slide, a trampoline, a ball, a picnic and a bench. Bosses take their little ones there, meet a neighbour, or sleep while the little ones play. Small houses stand along two edges, only as many as are needed and at least three. When they are full, people sleep in hammocks.
+- Whoever lies under the ice shivers and freezes into a block of ice. Pick them and the ice breaks.
+- Wild mode under Settings: adult humour, with a cartoon Wall Street party in the office. It is off unless you turn it on, and never plays at home, where the little ones are.
+
+### Fixed
+- On a phone, the buttons for 24 hours, 7 days and 30 days changed little or nothing, because the computer sent only the period that it showed itself. It now sends all three, and the phone answers at once.
+- In the example, the same three buttons did nothing.
+- On a computer, the shark covered some names in the list of those who do not fit on a floor.
+
 ## 0.15.2 (2026-12-27)
 
 Close and reopen the Claude app after updating, and start the live page again if you use it.

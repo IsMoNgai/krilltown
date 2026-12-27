@@ -48,7 +48,7 @@ WORTH = 5                # percent of the usage; whatever would save less is not
 BIG_RESULT = 40_000      # characters from one tool call, roughly 10,000 tokens
 CHARS_PER_TOKEN = 4      # rough, only used to estimate savings
 SERVER_NAME = "agent-monitor"
-VERSION = "0.15.2"
+VERSION = "0.16.0"
 LIMIT_WINDOW = 5         # hours; Claude's shorter usage limit runs over five
 ASKING = {"AskUserQuestion", "ExitPlanMode"}                    # these wait for a person
 QUICK = {"Read", "Edit", "Write", "NotebookEdit", "Glob", "Grep"}   # done in seconds once allowed
@@ -65,6 +65,7 @@ NEW_MODEL = (4, .05)     # for a model that is not in the list
 OUTPUT, KEPT, KEPT_LONG = 5, 1.25, 2    # writing, and saving to the cache for 5 minutes or an hour, against input
 MAX_CHOICES = 800    # who was fired, stars and so on, kept in one small file
 MAX_ANSWERS = 300    # what came of single runs, counted apart so that they never push out a choice
+SHORTER = (24, 168)     # a request for 30 days brings the totals of these periods too, for the phone
 MAX_SESSIONS = 60    # newest sessions sent to the dashboard
 REST_AFTER = 24      # hours without news before a boss leaves the office and goes home
 MAX_RESTING = 200    # projects at home or under the ice sent to the dashboard, newest first
@@ -736,7 +737,8 @@ class Monitor:
                 "root": ", ".join(map(str, self.roots)), "projects": self.projects(sessions),
                 "sessions": sessions, "more": len(waiting), "canStop": stop_allowed(), "resting": resting,
                 "choices": self.choices(),
-                "overview": self.overview(hours, now)}
+                "overview": self.overview(hours, now),
+                "periods": {h: self.overview(h, now) for h in (*SHORTER, hours)} if hours > SHORTER[-1] else {}}
 
     def resting(self, found, now):
         """Every project without news for a day, whatever period is chosen: at home, or asleep for the winter.
@@ -897,17 +899,22 @@ class Monitor:
             for hour, times in item.hours.items():
                 if hour >= first:
                     steps[hour] = steps.get(hour, 0) + times
-        # What the boss and its agents used and did in the chosen period, for the ranking.
-        inside = lambda table: sum(n for hour, n in table.items() if hour > first)
-        team = {"tokens": sum(inside(m.spent) for m in members),
-                "load": round(sum(inside(m.load) for m in members)), "actions": sum(inside(m.did) for m in members),
-                "files": len({p for m in members for p, hour in m.changed.items() if hour > first}),
-                "agents": sum(1 for m in members[1:] if inside(m.hours))}
+
+        def team(period):
+            """What the boss and its agents used and did in a period, for the ranking."""
+            first = now // 3600 - period
+            inside = lambda table: sum(n for hour, n in table.items() if hour > first)
+            return {"tokens": sum(inside(m.spent) for m in members),
+                    "load": round(sum(inside(m.load) for m in members)), "actions": sum(inside(m.did) for m in members),
+                    "files": len({p for m in members for p, hour in m.changed.items() if hour > first}),
+                    "agents": sum(1 for m in members[1:] if inside(m.hours))}
+
         for path in paths:
             for kind, times in self.files[path].marks.items():
                 marks[kind] = marks.get(kind, 0) + times
         return {"id": main.stem, **self.name(info), "prompt": info.prompt, "marks": marks,
-                "last": last, "agents": agents, "hours": steps, "team": team,
+                "last": last, "agents": agents, "hours": steps, "team": team(hours),
+                **({"teams": {h: team(h) for h in (*SHORTER, hours)}} if hours > SHORTER[-1] else {}),
                 "jobs": self.jobs(info, paths, now - hours * 3600),
                 "health": health, "tokens": info.tokens(), "status": info.status(now),
                 "text": info.text, "started": info.started,
