@@ -2,6 +2,12 @@
 
 The newest version is at the top. Versions are numbered `major.minor.patch`: patch for fixes, minor for new features, major when you have to set something up again. Until 1.0.0, some parts have not been tried on every system; see [Limits](https://github.com/IsMoNgai/krilltown/blob/main/README.md#limits).
 
+## 0.15.1 (2026-12-27)
+
+### Fixed
+- On a screen wider than about 1200 pixels, the town stood on the left with an empty strip on its right. It now stands in the middle.
+- A check in `tests/preview.py` failed now and then, because it took the shark's last crumbs for something the submarine had left behind.
+
 ## 0.15.0 (2026-12-27)
 
 One Settings button for matters of taste, and a gentler way to stop work.

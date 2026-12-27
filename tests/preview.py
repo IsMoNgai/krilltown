@@ -722,6 +722,13 @@ def check_look(look, online, drawn, out):
                 page.locator("#floors [data-floor=office]").click()
                 page.wait_for_timeout(600)
                 page.locator("#say-zh").evaluate("b=>b.click()")
+            if view == "office" and width > 1000:
+                page.set_viewport_size({"width": 1520, "height": 1000})
+                page.wait_for_timeout(300)
+                if page.evaluate("(r=>Math.abs(r.left+r.right-document.documentElement.clientWidth)>2)(document.getElementById('stack').getBoundingClientRect())"):
+                    problems.append(f"{name}: the town should stand in the middle of a wide screen")
+                page.set_viewport_size({"width": width, "height": 1000})
+                page.wait_for_timeout(300)
             if view == "office" and page.locator("#homes .set, #cave .set").count() < 30:
                 problems.append(f"{name}: there should always be houses and dens, empty or not")
             if view == "office" and connected:
@@ -799,7 +806,7 @@ def check_look(look, online, drawn, out):
                 if page.evaluate("window.stopped") != who or seat.count():
                     problems.append(f"{name}: the submarine should stop the work and take them along")
                 page.locator("#sub .craft:not(.busy)").wait_for(timeout=15000)
-                if page.locator("#sub .fly,#sub .arm,#shark .bit").count():
+                if page.locator("#sub .fly,#sub .arm,#sub .bit").count():       # the shark's own crumbs may still be falling, out of sight
                     problems.append(f"{name}: the submarine should come back empty and clean")
                 page.evaluate("localStorage.removeItem('book')")
                 page.reload()

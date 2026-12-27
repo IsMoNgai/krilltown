@@ -234,7 +234,7 @@ body.dragging{user-select:none;cursor:grabbing}
 @keyframes say{from{opacity:0;margin-top:9px}}@keyframes hop{50%{transform:translateY(-3px)}}
 /* The town has four floors, stacked like a building, and none of them ever moves. Pick one, and those
    above it turn nearly invisible; those below look out from under it, in the dark. */
-#floors{margin-top:12px}#stack{position:relative;margin:12px calc(-1*var(--side)) 0}
+#floors{margin-top:12px}#stack{position:relative;margin:12px max(-1*var(--side),(100% - 1160px)/2) 0}
 .floor{position:absolute;inset-inline:0;pointer-events:none;z-index:calc(4 - var(--k))}.floor .iso{transition:filter .6s steps(6)}.iso>*{transition:opacity .6s steps(6)}
 .floor.down{cursor:pointer}.floor.down .iso{filter:brightness(.62) saturate(.75)}.floor.down:hover .iso{filter:brightness(.85)}.floor.down .set path,.floor:not(.on) .level{pointer-events:auto;cursor:pointer}
 /* Only those on their way between that floor and the chosen one stay in full view up there. */
@@ -1427,7 +1427,7 @@ document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target
 const run=(c)=>`<div class="line"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${T("複製","Copy")}</button></div>`;
 const box=([title,body])=>`<div class="card plain"><h3>${title}</h3>${body}</div>`,list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 // The latest version. Keep it the same as in agent_monitor.py and CHANGELOG.md, and these lines short.
-const VERSION="0.15.0",NEWS=[["右上角多咗「設定」：語言、天光天黑，同埋邊個負責停工，都喺嗰度揀。","Settings, at the top right, holds the language, day or night, and who stops the work."],["怕血腥？揀潛水艇代替鯊魚。兩個做嘅嘢一樣。","Too much blood? Choose the submarine instead of the shark. Both do the same job."],["流放冇咗。收起咗嘅，去主頁「已炒」請返。","Exile is gone. Hire back whoever was put away from the Fired list on the dashboard."]];
+const VERSION="0.15.1",NEWS=[["喺闊螢幕，小鎮企返喺正中間。","On a wide screen, the town now stands in the middle."],["右上角多咗「設定」：語言、天光天黑，同埋鯊魚定潛水艇負責停工。兩隻做嘅嘢一樣，潛水艇冇血。","Settings, at the top right, holds the language, day or night, and who stops the work: the shark, or a submarine without the blood."],["流放冇咗。收起咗嘅，去主頁「已炒」請返。","Exile is gone. Hire back whoever was put away from the Fired list on the dashboard."]];
 $("mark").textContent="Krilltown "+VERSION;
 $("news").innerHTML=box([T(`${VERSION} 版有乜新嘢`,`What's new in ${VERSION}`),`<ul>${NEWS.map(x=>`<li>${T(...x)}</li>`).join("")}</ul><p><a href="https://github.com/IsMoNgai/krilltown/blob/main/CHANGELOG.md">${T("睇晒所有版本","See every version")}</a></p>`]);
 $("steps").innerHTML=[
