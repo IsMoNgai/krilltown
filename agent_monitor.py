@@ -48,7 +48,7 @@ WORTH = 5                # percent of the usage; whatever would save less is not
 BIG_RESULT = 40_000      # characters from one tool call, roughly 10,000 tokens
 CHARS_PER_TOKEN = 4      # rough, only used to estimate savings
 SERVER_NAME = "agent-monitor"
-VERSION = "0.15.1"
+VERSION = "0.15.2"
 LIMIT_WINDOW = 5         # hours; Claude's shorter usage limit runs over five
 ASKING = {"AskUserQuestion", "ExitPlanMode"}                    # these wait for a person
 QUICK = {"Read", "Edit", "Write", "NotebookEdit", "Glob", "Grep"}   # done in seconds once allowed
@@ -307,7 +307,7 @@ class Transcript:
         blocks = [{"type": "text", "text": content}] if isinstance(content, str) else content
         blocks = [b for b in blocks or [] if isinstance(b, dict)]
         if kind == "user":
-            self.end = None
+            self.end = "done" if entry.get("toolEndsTurn") is True else None    # an agent handed in its report
             for block in blocks:
                 if block.get("type") == "tool_result":
                     self.pending.pop(block.get("tool_use_id"), None)
@@ -332,6 +332,9 @@ class Transcript:
             self.model = message.get("model") or self.model
             self.count(message, int((stamp or 0) // 3600), stamp)
         for block in blocks:
+            if block.get("name") == "SubagentHandback":     # how agents end: a report, not a step of the work
+                report = block.get("input")
+                block = {"type": "text", "text": str(report.get("message") or "") if isinstance(report, dict) else ""}
             if block.get("type") == "tool_use":
                 action = describe(block.get("name"), block.get("input"))
                 self.call(block, action["detail"])
@@ -527,7 +530,8 @@ def checkup(patients):
                 add(1, "command", who, times=times, detail=clip(command, 120))
         if item.failed >= 5 and item.failed * 5 >= item.tools:
             add(2, "failed", who, times=item.failed, of=item.tools)
-        if kind and own["fresh"] > 20_000 and item.tools <= 2 and item.end == "done":
+        # Where Claude cannot open web pages itself, a web-fetch agent is its only way, however small the job.
+        if kind and kind != "web-fetch" and own["fresh"] > 20_000 and item.tools <= 2 and item.end == "done":
             add(1, "small", who, tokens=own["fresh"], times=item.tools)
         if kind == "Explore" and own["fresh"] > 50_000 and any(
                 m in item.model for m in ("opus", "fable", "mythos")):

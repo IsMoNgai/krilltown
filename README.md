@@ -6,7 +6,7 @@ See what your Claude agents are doing, as a pixel art ocean. Krill in suits are 
 
 *The pictures show sample data. The dashboard speaks Cantonese and English. It was called Claude agents dashboard until version 0.8.0.*
 
-**Latest version: 0.15.1.** See [what's new](CHANGELOG.md).
+**Latest version: 0.15.2.** See [what's new](CHANGELOG.md).
 
 ## Try it in a minute
 

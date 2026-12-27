@@ -467,7 +467,7 @@ const ROLES={
   build:["diatom",["工程師","Builder"],["寫程式同設計版面","Writes code and designs pages"],/cod(e|er|ing)|develop|engineer|debug|build|design|front|\bu[ix]\b/i,/\b(fix|add|implement|refactor|build|write|change|update|debug|code|design|layout|ui|css)\b|修正|改|寫|整|設計|版面/i],
   help:["barnacle",["助手","Helper"],["",""],/$^/,/$^/]};
 const WORK={research:"research",data:"data",writing:"write",code:"build",web:"build"};
-const roleOf=a=>{const type=String(a.type||""),task=String(a.task||""),keys=Object.keys(ROLES),plain=/^(general-purpose|claude|agent|fork)?$/i.test(type);
+const roleOf=a=>{const type=String(a.type||""),task=String(a.task||""),keys=Object.keys(ROLES),plain=/^(general-purpose|claude|agent|fork|web-?fetch)?$/i.test(type);   // these do any kind of work
   return(!plain&&keys.find(k=>ROLES[k][3].test(type)))||keys.find(k=>ROLES[k][4].test(task))||WORK[a.work]||"help"};
 function animal(boss,key,st,job){
   if(boss){if(cast.boss!=="chain")return pet(cast.boss,1,"",st,pick(ties,key),job);
@@ -1125,13 +1125,17 @@ function stand(v){
   const svg=v.el.firstElementChild.viewBox.baseVal,at=v.now||p.at;put2(v.el,f,at,svg.width,[-(svg.width-8)/2-1,4-svg.height]);
   const seen=v.host!==room.floor&&!!v.todo&&(v.kind===room.floor||v.todo.some(t=>t.on===room.floor));v.el.classList.toggle("seen",seen);v.tag?.classList.toggle("seen",seen);v.el.classList.toggle("left",!!v.todo&&!!v.left);v.el.classList.toggle("step",!!v.todo&&!!v.todo[0]?.go&&!v.picked);
   if(v.tag){v.tag.hidden=v.picked;put2(v.tag,f,at,1,[0,2-svg.height]);v.tag.style.removeProperty("z-index")}}
+// Who sits with the boss: those at work, then those who have finished, always one of each job before a second.
+// Of those who have finished, two at most do the same job. The rest are counted.
+const front=(l,n)=>{const out=[],add=(group,most)=>{for(let k=1;k<=most;k++)for(const a of group)if(!out.includes(a)&&out.filter(x=>roleOf(x)===roleOf(a)).length<k)out.push(a)};
+  add(l.filter(a=>a.status==="running"),n);add(l.filter(a=>a.status!=="running").sort((a,b)=>b.last-a.last),2);return out.slice(0,n)};
 function drawOffice(){
   if(!inOffice()){for(const f of Object.values(floors))f.size=0;room.floor="office";room.pick="";return}
   const live=s=>s.status==="running"||s.wait||s.needs||s.ask||s.state==="bad"?1:0,all={office:[],home:[],ice:[],done:[]},town=everyone(),ask=new Set(asked(town).map(s=>s.id));
   town.forEach(s=>all[floorOf(s)].push(s));all.office.sort((a,b)=>live(b)-live(a)||b.last-a.last);
   // Six offices, houses and dens or more, whether or not anyone is in. A floor shrinks only once the page has been left.
-  const teams=settle("office",all.office,s=>(s?.agents.length||0)>2?plan().seats.length:2),desk=new Map();
-  teams.forEach(s=>{const bay=floors.office.seats.indexOf(s.id),need=Object.hasOwn(NEED,s.needs)&&NEED[s.needs],run=s.agents.filter(a=>a.status==="running"),crew=[...run,...s.agents.filter(a=>a.status!=="running").sort((a,b)=>b.last-a.last)].slice(0,plan().seats.length);
+  const teams=settle("office",all.office,s=>s&&front(s.agents,plan().seats.length).length>2?plan().seats.length:2),desk=new Map();
+  teams.forEach(s=>{const bay=floors.office.seats.indexOf(s.id),need=Object.hasOwn(NEED,s.needs)&&NEED[s.needs],crew=front(s.agents,plan().seats.length);
     desk.set(s.id,{s,n:bay,at:seatAt(bay,-1),k:-1,name:s.title,more:s.agents.length-crew.length,hot:!!need||s.ask||s.state==="bad",st:need||s.ask||s.state==="bad"?"warn":s.wait?"run":pose(s.status),job:s.wait||s.task?"list":jobOf(s)});
     s.agents.filter(a=>crew.includes(a)).forEach((a,k)=>desk.set(a.key,{s,a,n:bay,at:seatAt(bay,k),k,name:a.task,st:pose(a.status),job:jobOf(a),role:roleOf(a)}))});
   people("office",desk);
@@ -1427,7 +1431,7 @@ document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target
 const run=(c)=>`<div class="line"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${T("複製","Copy")}</button></div>`;
 const box=([title,body])=>`<div class="card plain"><h3>${title}</h3>${body}</div>`,list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 // The latest version. Keep it the same as in agent_monitor.py and CHANGELOG.md, and these lines short.
-const VERSION="0.15.1",NEWS=[["喺闊螢幕，小鎮企返喺正中間。","On a wide screen, the town now stands in the middle."],["右上角多咗「設定」：語言、天光天黑，同埋鯊魚定潛水艇負責停工。兩隻做嘅嘢一樣，潛水艇冇血。","Settings, at the top right, holds the language, day or night, and who stops the work: the shark, or a submarine without the blood."],["流放冇咗。收起咗嘅，去主頁「已炒」請返。","Exile is gone. Hire back whoever was put away from the Fired list on the dashboard."]];
+const VERSION="0.15.2",NEWS=[["老細前面會坐唔同職業嘅 agents，唔會四隻都一樣。","A boss now sits with agents of different jobs, not with four of the same."],["做完咗嘅 agents 唔會再頂住紅色感嘆號。更新之後，熄咗 Claude app 再開返先生效。","Agents that have finished no longer keep a red exclamation mark. Close and reopen the Claude app after updating."],["右上角「設定」可以揀語言、天光天黑，同埋鯊魚定潛水艇負責停工。","Settings, at the top right, holds the language, day or night, and whether a shark or a submarine stops the work."]];
 $("mark").textContent="Krilltown "+VERSION;
 $("news").innerHTML=box([T(`${VERSION} 版有乜新嘢`,`What's new in ${VERSION}`),`<ul>${NEWS.map(x=>`<li>${T(...x)}</li>`).join("")}</ul><p><a href="https://github.com/IsMoNgai/krilltown/blob/main/CHANGELOG.md">${T("睇晒所有版本","See every version")}</a></p>`]);
 $("steps").innerHTML=[

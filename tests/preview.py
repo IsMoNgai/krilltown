@@ -260,6 +260,23 @@ def check_crowd(browser, agents, out):
                 problems.append(f"crowd, {name}: {count} bosses, but {seen} in the office")
             if page.locator("#o-more").is_visible() != (count > most) or count > most and str(count - most) not in page.locator("#o-more").inner_text():
                 problems.append(f"crowd, {name}: those of {count} who do not fit are not counted")
+            if count == 9:                          # a team of many researchers must not hide the others
+                crew = [["web-fetch", f"Read page {n}", "done"] for n in range(6)] + [["web-fetch", "Check the opening hours", "done"], ["claude", "Fix the menu", "done"]]
+                team = lambda state: {**agents, "sessions": [{**own[0], "id": "mixed", "project": "mixed", "status": "running", "last": 9e9, "agents": [
+                    {"id": f"m{n}", "type": kind, "task": task, "status": state or status, "work": "research", "started": 1, "last": 100 - n, "recent": [], "tools": 3, "text": ""}
+                    for n, (kind, task, status) in enumerate(crew)]}]}
+                seated = lambda: page.locator("#office [data-who^='mixed/']").evaluate_all("l=>l.map(e=>e.title)")
+                page.evaluate("crowd=>feed(crowd)", team(""))
+                tasks, tag = seated(), page.locator("#office .name").first.inner_text()
+                if "Check the opening hours" not in tasks or len([t for t in tasks if t.startswith("Read")]) > 2 or len(tasks) != (4 if width > 600 else 2):
+                    problems.append(f"crowd, {name}: a boss should sit with agents of different jobs, not with {tasks}")
+                if str(len(crew) - len(tasks)) not in tag:
+                    problems.append(f"crowd, {name}: the agents without a desk are not counted in {tag}")
+                page.locator("#stack").screenshot(path=str(out / f"mixed-{name}.png"))
+                page.evaluate("crowd=>feed(crowd)", team("running"))
+                if len(seated()) != (4 if width > 600 else 2):
+                    problems.append(f"crowd, {name}: those at work should fill the desks, whatever their job")
+                page.evaluate("crowd=>feed(crowd)", crowd(count))
             if count > most:                        # nobody may get lost: whoever has no room is named
                 page.evaluate("crowd=>feed(crowd)", {**agents, "sessions": [], "resting": {"more": 0, "list": [
                     {"id": f"old-{i}", "title": "Old work", "project": f"old-{i}", "cwd": "", "last": 9e8 - i, "count": 2} for i in range(count)]}})

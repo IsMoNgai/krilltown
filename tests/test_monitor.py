@@ -220,6 +220,18 @@ class MonitorTest(unittest.TestCase):
         costly = [sample.assistant(9, sample.text("a"), "end_turn", (0, 60000, 0, 9), model="claude-opus-5-6")]
         self.assertEqual(self.codes(self.follow(costly), "Explore"), {"small", "model"})
 
+    def test_an_agent_that_hands_in_its_report_is_done(self):
+        call = {**sample.tool("SubagentHandback", message="Open from nine to five."), "id": "last"}
+        rows = [sample.user(9000, "Check the opening hours"),
+                sample.assistant(8990, sample.tool("WebFetch", url="https://example.com"), usage=(0, 60000, 0, 9)),
+                sample.result(8985, "WebFetch", "Nine to five"), sample.assistant(8980, call, "tool_use")]
+        self.assertEqual(self.follow(rows).status(time.time()), "done")      # the report is there, its receipt is not
+        item = self.follow(rows + [{**sample.result(8979, "last"), "toolEndsTurn": True}])
+        self.assertEqual((item.status(time.time()), item.text, item.tools), ("done", "Open from nine to five.", 1))
+        self.assertEqual(self.codes(item, "claude"), {"small"})
+        self.assertEqual(self.codes(item, "web-fetch"), set())      # often the only way to open a page
+        self.assertEqual(self.follow(rows[:3]).status(time.time()), "quiet")
+
     def test_usage_is_weighed_by_the_official_prices(self):
         usage = {"input_tokens": 1000, "output_tokens": 10000, "cache_read_input_tokens": 1000000,
                  "cache_creation_input_tokens": 100000, "cache_creation": {"ephemeral_1h_input_tokens": 100000}}

@@ -2,6 +2,18 @@
 
 The newest version is at the top. Versions are numbered `major.minor.patch`: patch for fixes, minor for new features, major when you have to set something up again. Until 1.0.0, some parts have not been tried on every system; see [Limits](https://github.com/IsMoNgai/krilltown/blob/main/README.md#limits).
 
+## 0.15.2 (2026-12-27)
+
+Close and reopen the Claude app after updating, and start the live page again if you use it.
+
+### Changed
+- A boss in the office now sits with agents of different jobs. Those at work come first, then one of each job before a second. Of those who have finished, at most two do the same job, and the rest are counted next to the boss's name.
+- An agent that reads web pages gets its job from its task, as other general agents do. Before, all of them were researchers.
+
+### Fixed
+- Agents that had finished kept a red exclamation mark, as if they were stuck. Claude Code now ends an agent with a report instead of a last message, and the dashboard did not know that.
+- The doctor no longer calls a small web-fetch agent a waste. Often it is the only way to open a page.
+
 ## 0.15.1 (2026-12-27)
 
 ### Fixed
