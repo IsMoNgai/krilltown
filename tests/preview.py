@@ -214,6 +214,10 @@ def check_sync(browser):
         phone.locator("#sky-night").evaluate("b=>b.click()")
         local.locator("#boss-lobster").evaluate("b=>b.click()")         # at the same time, on another device
         everywhere("night", "()=>document.documentElement.style.colorScheme==='dark'", None)
+        app.locator("#taker-sub").evaluate("b=>b.click()")
+        everywhere("the submarine", "()=>document.getElementById('shark').hidden&&!document.getElementById('sub').hidden", None)
+        phone.locator("#taker-shark").evaluate("b=>b.click()")
+        everywhere("the shark again", "()=>document.getElementById('sub').hidden&&!document.getElementById('shark').hidden", None)
         everywhere("a character", "()=>document.querySelector('#boss-lobster').getAttribute('aria-pressed')==='true'", None)
         app.locator("#crew-mantis").evaluate("b=>b.click()")
         everywhere("a character for the agents", "()=>document.querySelector('#crew-mantis').getAttribute('aria-pressed')==='true'", None)
@@ -300,7 +304,7 @@ for(const e of document.querySelectorAll("#nav *,[data-view]:not([hidden]) *"))i
 for(const e of document.querySelectorAll("[data-view]:not([hidden]) *"))if(/auto|scroll/.test(getComputedStyle(e).overflowX)&&e.scrollWidth>e.clientWidth+1&&!e.closest("details,pre,code"))wrong.push(name(e)+" has to be scrolled sideways");
 const tabs=[...document.querySelectorAll("#nav nav a")].map(box);if(tabs.length!==5||tabs.some(r=>r.bottom>innerHeight+1||r.top!==tabs[0].top||r.height<44))wrong.push("the tabs should be one row along the bottom");
 if(scrollY)wrong.push("the page should open at its top");
-const signs=[...document.querySelectorAll("[data-view]:not([hidden]) .sign,#say")].filter(seen).map(box);
+const signs=[...document.querySelectorAll("[data-view]:not([hidden]) .sign,#gear,#settings")].filter(seen).map(box);
 if(signs.some((a,i)=>signs.some((b,j)=>j>i&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)))wrong.push("two signs overlap");
 return[...new Set(wrong)].slice(0,5)}"""
 
@@ -404,13 +408,12 @@ def check_floors(page, name, out):
             if page.evaluate("document.getElementById('o-card').getBoundingClientRect().top+scrollY") < 0:
                 problems.append(f"{name}: the open box of {who} runs off the top of the page")
             more.evaluate("s=>{s.click();document.querySelector('#o-card [data-more=\"\"]').click()}")   # at once, as on a slow computer
-    if name.startswith("wide"):                     # the submarine takes a while, and every look has it at a desk
+    if name.startswith("wide"):
         page.locator("#cave [data-who='project:sample-camp']").click()
         page.locator("#o-card [data-fire]").click()
-        page.locator("#waiting [data-hire='project:sample-camp']").wait_for(state="attached", timeout=15000)
         if page.locator("#cave [data-who='project:sample-camp']").count():
             problems.append(f"{name}: someone fired should leave the ice")
-        page.locator("#waiting [data-hire='project:sample-camp']").evaluate("b=>b.click()")
+        page.locator("#fired [data-hire='project:sample-camp']").evaluate("b=>b.click()")
         if not page.locator("#cave [data-who='project:sample-camp']").count():
             problems.append(f"{name}: someone hired back should be under the ice again")
     page.evaluate("location.hash='#dashboard'")
@@ -693,12 +696,22 @@ def check_look(look, online, drawn, out):
             if page.locator("[data-view]:visible").count() != 1:
                 problems.append(f"{name}/{view}: wrong number of pages showing")
             page.screenshot(path=str(out / f"{name}-{view}.png"), full_page=True)
+            if view == "dashboard":
+                page.locator("#gear").click()
+                page.wait_for_timeout(200)
+                problems += [f"{name}/settings: {wrong}" for wrong in page.evaluate(SIGNS) + (page.evaluate(PHONE) if width <= 600 else [])]
+                if page.locator("#settings button[aria-pressed=true]:visible").count() != 3:
+                    problems.append(f"{name}: Settings should show the language, who stops the work and the time of day")
+                page.screenshot(path=str(out / f"{name}-settings.png"))
+                page.locator("#gear").click()
+                if page.locator("#settings").is_visible():
+                    problems.append(f"{name}: Settings should close again")
             if "--readme" in sys.argv and (name, view) == ("wide-zh-night", "dashboard"):
-                page.locator("#say-en").click()
+                page.locator("#say-en").evaluate("b=>b.click()")
                 page.screenshot(path=str(ROOT / "screenshot.png"))
-                page.locator("#say-zh").click()
+                page.locator("#say-zh").evaluate("b=>b.click()")
             if "--readme" in sys.argv and (name, view) == ("wide-zh-night", "office"):
-                page.locator("#say-en").click()
+                page.locator("#say-en").evaluate("b=>b.click()")
                 page.locator("#office [data-who='project:sample-app']").click()
                 page.wait_for_timeout(500)
                 page.locator(".room").screenshot(path=str(ROOT / "office.png"))
@@ -708,7 +721,7 @@ def check_look(look, online, drawn, out):
                 page.locator("#town").screenshot(path=str(ROOT / "town.png"))
                 page.locator("#floors [data-floor=office]").click()
                 page.wait_for_timeout(600)
-                page.locator("#say-zh").click()
+                page.locator("#say-zh").evaluate("b=>b.click()")
             if view == "office" and page.locator("#homes .set, #cave .set").count() < 30:
                 problems.append(f"{name}: there should always be houses and dens, empty or not")
             if view == "office" and connected:
@@ -738,12 +751,9 @@ def check_look(look, online, drawn, out):
                 seat.click()
                 page.locator("#o-card [data-fire]").click()
                 page.wait_for_timeout(300)
-                if page.locator("#waiting figure").count():
-                    problems.append(f"{name}: nobody should walk outside before the submarine puts them down")
-                page.locator("#waiting figure").wait_for(timeout=15000)
-                if seat.count() or page.locator("#waiting figure:visible").count() != 1:
-                    problems.append(f"{name}: someone fired should leave the office and walk outside")
-                page.locator("#waiting [data-hire]").evaluate("b=>b.click()")
+                if seat.count() or page.locator("#leave figure:visible").count() != 1:
+                    problems.append(f"{name}: someone fired should pack and leave the office")
+                page.locator("#fired [data-hire]").evaluate("b=>b.click()")
                 if not seat.count():
                     problems.append(f"{name}: someone hired back should return to their desk")
             if view == "office" and connected:
@@ -765,18 +775,32 @@ def check_look(look, online, drawn, out):
                 who, seat = carry("running", "#shark")
                 if page.evaluate("window.stopped") or not seat.count() or not page.locator("#bite").is_visible():
                     problems.append(f"{name}: the shark must ask before it stops work that is going on")
-                page.locator("[data-bite=eat]").click()
+                page.locator("[data-bite=stop]").click()
                 page.wait_for_timeout(100)
-                if page.evaluate("window.stopped") != who or seat.count() or page.locator("#waiting figure").count():
-                    problems.append(f"{name}: the shark should stop the work and leave nobody behind")
+                if page.evaluate("window.stopped") != who or seat.count() or not page.locator("#shark .bit").count():
+                    problems.append(f"{name}: the shark should stop the work and have its meal")
                 page.evaluate("window.stopped=''")
                 who, seat = carry("done", "#shark")
-                if seat.count() or page.evaluate("window.stopped") or page.locator("#waiting figure").count():
+                if seat.count() or page.evaluate("window.stopped"):
                     problems.append(f"{name}: finished work should be eaten without a stop")
-                who, seat = carry("done", "#sub")
-                page.locator("#waiting figure").wait_for(timeout=15000)
-                if seat.count() or page.locator("#waiting figure").count() != 1:
-                    problems.append(f"{name}: someone exiled should walk outside")
+                page.locator("#fired [data-hire]").first.evaluate("b=>b.click()")
+                page.locator("#gear").click()
+                page.locator("#taker-sub").click()
+                if page.locator("#shark").is_visible():
+                    problems.append(f"{name}: the submarine should come instead of the shark, not next to it")
+                page.locator("#gear").click()
+                who, seat = carry("running", "#sub")
+                if page.evaluate("window.stopped") or not seat.count() or not page.locator("#sub #bite").is_visible():
+                    problems.append(f"{name}: the submarine must ask before it stops work that is going on")
+                page.locator("[data-bite=stop]").click()
+                page.locator("#sub .arm").wait_for(state="attached")
+                page.wait_for_timeout(700)
+                page.screenshot(path=str(out / f"{name}-office-sub.png"))
+                if page.evaluate("window.stopped") != who or seat.count():
+                    problems.append(f"{name}: the submarine should stop the work and take them along")
+                page.locator("#sub .craft:not(.busy)").wait_for(timeout=15000)
+                if page.locator("#sub .fly,#sub .arm,#shark .bit").count():
+                    problems.append(f"{name}: the submarine should come back empty and clean")
                 page.evaluate("localStorage.removeItem('book')")
                 page.reload()
             if view == "doctor" and connected and page.locator("#d-list article").count() != 3:
@@ -818,16 +842,12 @@ def check_look(look, online, drawn, out):
                 page.locator("#c-list article>div>.row>[data-fire]").last.click()
                 if page.locator("#c-list article").count() != before - 1 or page.locator("#leave figure").count() != 1:
                     problems.append(f"{name}: firing someone did not work")
-                if page.locator("#waiting figure:visible").count() != 1:
-                    problems.append(f"{name}: someone who is only hidden should wait with their box")
                 page.wait_for_timeout(600)
-                page.screenshot(path=str(out / f"{name}-waiting.png"))
+                page.screenshot(path=str(out / f"{name}-leave.png"))
                 page.locator("#fired summary").click()
                 page.locator("[data-hire]").first.click()
                 if page.locator("#c-list article").count() != before:
                     problems.append(f"{name}: hiring someone back did not work")
-                if page.locator("#waiting figure").count():
-                    problems.append(f"{name}: someone hired back is still waiting")
             if view == "dashboard" and page.locator("#k-list article").count() != 3:
                 problems.append(f"{name}: a week should show 3 chats")
             if view == "characters":

@@ -69,12 +69,6 @@ svg.d{display:block;width:100%;height:auto}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}.tiles>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px;align-items:center}.tiles svg{width:44px;height:44px;grid-row:span 2}.tiles b{font-size:var(--h2,26px);line-height:1.1}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}#overview .tank{margin-top:16px}#overview .tank>div{flex-basis:300px}#needs{margin-top:20px}#n-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}#n-list .card{border-left:8px solid var(--red);grid-template-columns:64px minmax(0,1fr) auto;gap:0 14px;padding:10px 14px;margin:0;align-items:center}:is(#thaw,#did){margin-top:20px}:is(#t-list,#did-list){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}:is(#t-list,#did-list) .card{border-left:8px solid #3a87b1;grid-template-columns:64px minmax(0,1fr);gap:0 14px;padding:10px 14px;margin:0;align-items:center}#did-list .card{border-color:#2f7d4f}:is(#t-list,#did-list) .card>svg{max-width:64px;height:auto}:is(#thaw,#did) .line{gap:4px 10px;justify-content:flex-start;margin-top:8px}:is(#thaw,#did) .line :is(button,a),#o-card .line :is(button,a){margin:0}#thaw .sign.line{margin:0;width:fit-content}#thaw p{overflow-wrap:anywhere}.old{display:block;margin-top:12px;max-width:none}.old .card{padding-inline:0}#try{width:fit-content;max-width:100%}#try .line{gap:8px 20px}#n-list .card svg{max-width:64px;height:auto}
 .ask{flex:1 1 100%;margin-top:6px}
-/* Those only hidden pace along the seabed with their box until they are hired back. The strip
-   overlaps the bed, so that their feet touch the sand. */
-#waiting{position:relative;z-index:1;height:226px;margin-bottom:-134px;overflow:hidden}#waiting figure{position:absolute;bottom:0;left:0;width:170px;margin:0;text-align:center;animation:pace var(--t) steps(90) infinite;animation-delay:var(--d)}#waiting figure>svg{width:120px;height:auto;animation:turn var(--t) step-end infinite;animation-delay:var(--d)}#waiting .pack{animation:none}
-#waiting figure>svg{display:block;margin:auto}#waiting figcaption{background:var(--panel);color:var(--ink);border-radius:2px;padding:6px 8px;margin-bottom:4px}#waiting figcaption button{margin-top:4px}#waiting figure:hover,#waiting figure:focus-within,#waiting figure:hover>svg,#waiting figure:focus-within>svg{animation-play-state:paused}#waiting figure:hover,#waiting figure:focus-within{z-index:1}
-@keyframes pace{50%{left:calc(100% - 170px)}}@keyframes turn{50%{transform:scaleX(-1)}}
-@media(prefers-reduced-motion:reduce){#waiting{display:flex;flex-wrap:wrap;gap:12px;height:auto}#waiting[hidden]{display:none}#waiting figure{position:static}}
 .stars{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;margin-top:4px}.stars button.star{background:none;border:0;margin:0;padding:6px 4px;min-width:0;min-height:0;line-height:0;box-shadow:none}.stars .star svg{width:26px;height:26px}.why{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.why .pickb{padding:4px 10px}.extra{display:flex;align-items:center;gap:8px;margin-top:8px}.extra svg{width:44px;height:auto}
 .jobs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px}#ranking .jobs li{display:block;border-left:4px solid #b5d3de;padding-left:12px}.jobs b{font-weight:400}
 #ranking ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}#ranking li{display:grid;grid-template-columns:40px 64px minmax(0,1fr);gap:0 12px;align-items:center}#ranking li>svg{width:40px;height:40px}#ranking ol>li>b{text-align:center;font-size:var(--h2,26px)}#ranking .boss svg{width:64px;height:auto;display:block}
@@ -117,7 +111,7 @@ svg.d{display:block;width:100%;height:auto}
 /* Writing always sits on a pale sign, so it stays dark and readable over any sea. */
 .sign,#stage figcaption,.feeds>span,#pets h3{background:var(--panel);width:fit-content;max-width:100%;border-radius:2px;padding:8px 14px}
 #stage figcaption{margin:6px auto 0;padding:5px 9px}.feeds>span{padding:3px 10px}#pets h3{margin-top:24px}.sign p{margin-top:4px}
-.pick#say{gap:0}#say .pickb+.pickb{border-left:0}#say .pickb{border-radius:0}
+.pick#say{gap:0}#settings{flex:1 1 100%;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px 24px;padding-bottom:14px}#settings h2{font-size:inherit}#settings .pick{margin-top:8px}#taker svg{width:50px;height:38px}#gear{display:flex;align-items:center;gap:8px;min-height:44px}#gear svg{width:22px;height:22px}#say .pickb+.pickb{border-left:0}#say .pickb{border-radius:0}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pick .pickb{display:flex;align-items:center;gap:8px;margin:0}.pick svg{width:22px;height:22px}
 .tier figcaption{background:var(--panel);width:fit-content;max-width:100%;margin:6px auto 0;padding:4px 9px;border-radius:2px;line-height:1.35}.tier figcaption b{margin:0}
 .band>.sign{margin-left:max(0px,calc((100% - 1160px)/2));margin-right:0}
@@ -158,7 +152,10 @@ code{font:inherit}button{font:inherit;min-height:44px;padding:8px 18px;border:0;
 [data-view][hidden]{display:none}
 </style>
 <header class="band" id="nav"><nav aria-label="頁面 Pages"><a href="#dashboard"><span class="t"><span lang="zh-HK">主頁</span><span lang="en">Dashboard</span></span></a><a href="#office"><span class="t"><span lang="zh-HK">辦公室</span><span lang="en">Office</span></span></a><a href="#doctor"><span class="t"><span lang="zh-HK">醫生蝦</span><span lang="en">Doctor</span></span></a><a href="#characters"><span class="t"><span lang="zh-HK">角色</span><span lang="en">Characters</span></span></a><a href="#help"><span class="t"><span lang="zh-HK">接駁說明</span><span lang="en">Help</span></span></a></nav>
-<div class="pick" id="say" role="group" aria-label="語言 Language"><button class="pickb" type="button" id="say-zh" data-say="zh">中文</button><button class="pickb" type="button" id="say-en" data-say="en">English</button></div></header>
+<button class="pickb" type="button" id="gear" aria-expanded="false" aria-controls="settings"><span class="t i"><span lang="zh-HK">設定</span><span lang="en">Settings</span></span></button>
+<div class="sign" id="settings" hidden><div><h2><span class="t"><span lang="zh-HK">語言</span><span lang="en">Language</span></span></h2><div class="pick" id="say" role="group" aria-label="語言 Language"><button class="pickb" type="button" id="say-zh" data-say="zh">中文</button><button class="pickb" type="button" id="say-en" data-say="en">English</button></div></div>
+<div><h2><span class="t"><span lang="zh-HK">邊個負責停工？</span><span lang="en">Who stops the work?</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">兩個做嘅嘢一樣。潛水艇冇咁血腥。</span><span lang="en">Both do the same. The submarine is gentler.</span></span></p><div class="pick" id="taker" role="group" aria-label="邊個負責停工 Who stops the work"><button class="pickb" type="button" id="taker-shark" data-taker="shark"><span class="t i"><span lang="zh-HK">鯊魚</span><span lang="en">Shark</span></span></button><button class="pickb" type="button" id="taker-sub" data-taker="sub"><span class="t i"><span lang="zh-HK">潛水艇</span><span lang="en">Submarine</span></span></button></div></div>
+<div><h2><span class="t"><span lang="zh-HK">海嘅時間</span><span lang="en">Time of day</span></span></h2><div class="pick" id="sky" role="group" aria-label="海嘅時間 Time of day"><button class="pickb" type="button" id="sky-day" data-sky="light"><span class="t i"><span lang="zh-HK">天光</span><span lang="en">Day</span></span></button><button class="pickb" type="button" id="sky-night" data-sky="dark"><span class="t i"><span lang="zh-HK">天黑</span><span lang="en">Night</span></span></button><button class="pickb" type="button" id="sky-auto" data-sky=""><span class="t i"><span lang="zh-HK">跟裝置</span><span lang="en">Match device</span></span></button></div></div></div></header>
 <main>
 <div data-view="dashboard">
 <section class="band hero"><div class="sign"><h1 id="title" aria-live="polite"><span class="t"><span lang="zh-HK">睇緊邊個開工</span><span lang="en">Checking who is at work</span></span></h1>
@@ -173,7 +170,7 @@ code{font:inherit}button{font:inherit;min-height:44px;padding:8px 18px;border:0;
 <section class="band" id="chats"><div class="sign"><h2><span class="t"><span lang="zh-HK">Claude 對話</span><span lang="en">Claude chats</span></span></h2><p class="dim" id="k-note"><span class="t"><span lang="zh-HK">連接緊…</span><span lang="en">Connecting…</span></span></p></div><div class="list" id="k-list"></div></section>
 <section class="band" id="code"><div class="sign"><h2><span class="t"><span lang="zh-HK">Claude Code 工作</span><span lang="en">Claude Code sessions</span></span></h2><p class="dim" id="c-note"><span class="t"><span lang="zh-HK">連接緊你部機…</span><span lang="en">Connecting to your computer…</span></span></p></div><div class="pick" id="projects" role="group" aria-label="Project"></div><div class="list" id="c-list"></div>
 
-<div class="sign more" id="fired" hidden></div><div id="leave" aria-hidden="true"></div>
+<div class="sign more" id="fired" hidden></div>
 <div class="sign more" id="alerts" hidden></div><div class="sign more" id="share" hidden></div>
 <p class="sign" id="hint" hidden><span class="t"><span lang="zh-HK">未駁到你部機？</span><span lang="en">Computer not connected?</span></span> <a href="#help"><span class="t"><span lang="zh-HK">睇點樣接駁</span><span lang="en">See how to connect it</span></span></a></p></section>
 <section class="band" id="sched"><div class="sign"><h2><span class="t"><span lang="zh-HK">定時任務</span><span lang="en">Scheduled tasks</span></span></h2><p class="dim" id="s-note"><span class="t"><span lang="zh-HK">連接緊你個 Claude account…</span><span lang="en">Connecting to your Claude account…</span></span></p></div><div class="list" id="s-list"></div></section>
@@ -211,7 +208,7 @@ code{font:inherit}button{font:inherit;min-height:44px;padding:8px 18px;border:0;
 #o-card::before,#o-card::after{content:"";position:absolute;left:calc(var(--tip) - 9px);top:100%;width:18px;height:6px;background:var(--panel);border:solid var(--ink);border-width:0 3px;margin-top:0}
 #o-card::after{left:calc(var(--tip) - 6px);width:12px;margin-top:6px;border-width:0 3px 3px}
 #o-card .line{justify-content:flex-start}#o-card .says{margin-top:4px;-webkit-line-clamp:4}#stack .talk svg{animation:hop .5s step-end 4}
-/* Pick someone up and drop them: the shark on the left stops the work, the submarine on the right hides it. */
+/* Pick someone up and drop them on the shark, or on the submarine if that was chosen: it stops their work. */
 #stack .on .who{pointer-events:auto}#stack .who{touch-action:none;cursor:grab;user-select:none}#stack .held{opacity:.2}
 #ghost{position:fixed;left:0;top:0;z-index:30;pointer-events:none;text-align:center}#ghost svg{display:block;width:100%;height:auto;transform-origin:50% 30%;animation:panic .32s step-end infinite;overflow:visible}
 #ghost b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#a00f24;color:#fff;padding:2px 8px;border-radius:2px}
@@ -229,9 +226,8 @@ code{font:inherit}button{font:inherit;min-height:44px;padding:8px 18px;border:0;
 .craft .pulled svg{animation:panic .32s step-end infinite}
 .craft .arm{position:absolute;z-index:1;right:calc(100% - var(--p)*17);bottom:calc(var(--p)*9);height:calc(var(--p)*5);background:#2d3a5e;border:solid var(--ink);border-width:var(--p) 0}
 .craft .arm svg{position:absolute;right:calc(100% - var(--p));top:calc(var(--p)*-3);width:calc(var(--p)*10);height:auto}
-.craft .hole,.craft .boot,.craft.open .door{display:none}.craft.open .hole{display:block}.craft.kick .boot{display:block;animation:boot .5s steps(4) both}
-@keyframes boot{from{transform:translateX(9px)}40%,60%{transform:none}to{transform:translateX(9px)}}
-#bite{position:absolute;left:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 24px));text-align:left;padding:12px 16px;background:var(--panel);border:3px solid var(--ink);border-radius:2px}#bite .line{justify-content:flex-start}#bite button{margin:0}
+.still .hole,.craft .hole,.craft.open .door{display:none}.craft.open .hole{display:block}.craft.dive{overflow:hidden}
+#bite{position:absolute;left:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 24px));text-align:left;padding:12px 16px;background:var(--panel);border:3px solid var(--ink);border-radius:2px}#sub #bite{left:auto;right:0}#bite .line{justify-content:flex-start}#bite button{margin:0}
 @keyframes sway2{50%{transform:translateY(3px)}}
 body.dragging{user-select:none;cursor:grabbing}
 #o-more,#o-ice{position:relative;z-index:2;margin:12px auto 0!important}#o-card .pick{gap:6px}#floors .hot{position:relative}#floors .hot::after{content:"!";position:absolute;right:-6px;top:-10px;min-width:22px;line-height:22px;text-align:center;background:#a00f24;color:#fff}
@@ -264,9 +260,7 @@ body.dragging{user-select:none;cursor:grabbing}
 </details></div>
 <div data-view="characters" hidden>
 <section class="band" id="cast">
-<div class="sign"><h2><span class="t"><span lang="zh-HK">海嘅時間</span><span lang="en">Time of day</span></span></h2></div>
-<div class="pick" id="sky" role="group" aria-label="海嘅時間 Time of day"><button class="pickb" type="button" id="sky-day" data-sky="light"><span class="t i"><span lang="zh-HK">天光</span><span lang="en">Day</span></span></button><button class="pickb" type="button" id="sky-night" data-sky="dark"><span class="t i"><span lang="zh-HK">天黑</span><span lang="en">Night</span></span></button><button class="pickb" type="button" id="sky-auto" data-sky=""><span class="t i"><span lang="zh-HK">跟裝置</span><span lang="en">Match device</span></span></button></div>
-<div class="sign more"><h2><span class="t"><span lang="zh-HK">食物鏈</span><span lang="en">Food chain</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">磷蝦喺頂層，着西裝做 boss。下面嘅浮游生物做 agents。</span><span lang="en">Krill are at the top, in suits, as the bosses. The plankton below are the agents.</span></span></p></div>
+<div class="sign"><h2><span class="t"><span lang="zh-HK">食物鏈</span><span lang="en">Food chain</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">磷蝦喺頂層，着西裝做 boss。下面嘅浮游生物做 agents。</span><span lang="en">Krill are at the top, in suits, as the bosses. The plankton below are the agents.</span></span></p></div>
 <div id="chain"><div class="tier" id="top"></div><p class="feeds"><span><span class="t i"><span lang="zh-HK">開出 agents</span><span lang="en">spawns agents</span></span></span></p><div class="tier" id="low"></div><p class="feeds"><span><span class="t"><span lang="zh-HK">每種 project 有唔同品種嘅醫生蝦</span><span lang="en">a different breed of doctor for each kind of project</span></span></span></p><div class="tier" id="clean"></div></div>
 <div id="picker" hidden><div class="sign more"><h2><span class="t"><span lang="zh-HK">揀角色</span><span lang="en">Pick characters</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">左邊係 agent，右邊係 boss。Boss 揀一隻，agents 可以揀幾隻，會分畀唔同職位。揀完即刻換，其他裝置都會跟。</span><span lang="en">The agent is on the left and the boss on the right. Pick one boss and as many agents as you like; they are shared out between jobs. Changes show at once, and your other devices follow.</span></span></p></div><div><button class="pickb" type="button" id="use-chain" data-chain="1"><span class="t i"><span lang="zh-HK">用返磷蝦食物鏈</span><span lang="en">Back to the krill food chain</span></span></button></div><div id="pets"></div></div></section>
 </div>
@@ -279,6 +273,7 @@ body.dragging{user-select:none;cursor:grabbing}
 <div class="sign more"><h2><span class="t"><span lang="zh-HK">有問題？</span><span lang="en">Something wrong?</span></span></h2></div><div id="faq"></div></section>
 </div>
 </main>
+<div id="leave" aria-hidden="true"></div>
 <style>
 footer{margin-top:40px}#bed{position:relative;height:150px;overflow:hidden}
 #bed::after{content:"";position:absolute;inset:auto 0 0;height:28px;background:var(--sand);-webkit-mask:var(--w) 0 0/160px 28px repeat-x;mask:var(--w) 0 0/160px 28px repeat-x;transform:scaleY(-1)}
@@ -290,10 +285,10 @@ footer{margin-top:40px}#bed{position:relative;height:150px;overflow:hidden}
 @media(max-width:600px){
 :root{--side:14px;--bar:calc(54px + env(safe-area-inset-bottom,0px))}
 .band{padding-block:12px}main>div>.band:first-child{padding-top:12px}
-#nav{padding-top:8px;justify-content:flex-end}#say .pickb{min-height:34px;padding:2px 10px}
+#nav{padding-top:8px;justify-content:flex-end}#gear{min-height:34px;padding:2px 10px}
 #nav nav{position:fixed;inset:auto 0 0;z-index:15;height:var(--bar);padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--panel);border-top:3px solid var(--dim)}
 #nav a{flex-direction:column;justify-content:center;gap:3px;min-height:0;padding:0;border:0;border-radius:0;font-size:12px;line-height:1.2;white-space:nowrap}#nav a svg{display:block;width:24px;height:24px}
-.sign,#pets h3{padding:6px 10px}.sign.more,#cast>.sign.more{margin-top:20px}.hero>.sign:first-child p{display:none}.hero>.sign:first-child{max-width:calc(100% - 140px);margin-top:-46px}
+.sign,#pets h3{padding:6px 10px}.sign.more,#cast>.sign.more{margin-top:20px}.hero>.sign:first-child p{display:none}.hero>.sign:first-child{max-width:calc(100% - 140px);margin-top:-46px}body:has(#settings:not([hidden])) .hero>.sign:first-child{margin-top:0}
 button,a.go,summary{min-height:38px}button{padding:5px 14px}.pickb{min-height:38px;padding:4px 10px}button.quiet{padding:3px 10px;margin-top:4px}details{margin-top:2px}.pick{gap:6px;margin-top:8px}
 .card{grid-template-columns:52px minmax(0,1fr);gap:0 10px;padding:10px 12px;margin-top:8px}.list{margin-top:10px}.crew{margin:8px 0 0 -62px;gap:10px}.crew>div{grid-template-columns:52px minmax(0,1fr);gap:10px}.proj{margin-top:14px}
 .row{flex-wrap:nowrap}.row>details{flex:1 1 0;min-width:0}.row:has(>details[open]),.row:has(>.ask){flex-wrap:wrap}.row>details[open]{flex-basis:100%}
@@ -319,7 +314,7 @@ footer{margin-top:12px}footer>.sand{padding-block:14px calc(14px + var(--bar))}
 }
 </style>
 <footer>
-<div id="waiting" role="group" aria-label="等緊你請返 Waiting to be hired back" hidden></div><div id="bed" aria-hidden="true"></div><div class="band sand"><p class="sign" id="mark"></p></div></footer>
+<div id="bed" aria-hidden="true"></div><div class="band sand"><p class="sign" id="mark"></p></div></footer>
 
 <script>
 {
@@ -431,6 +426,13 @@ const beam=w=>Array.from({length:54},(_,y)=>".".repeat(Math.floor(y/4))+Array.fr
 const BANDS=8;
 {const root=document.documentElement,buttons=document.querySelectorAll("#say button"),apply=v=>{root.dataset.show=v;root.lang=v==="en"?"en":"zh-HK";buttons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.say===v))};
 buttons.forEach(b=>b.onclick=()=>{try{localStorage.setItem("say",b.dataset.say)}catch{}apply(b.dataset.say)});apply(root.dataset.show)}
+// Settings: the language, who stops the work, and day or night.
+$("gear").insertAdjacentHTML("afterbegin",scene("...kk...|.k.kk.k.|..kkkk..|kkk..kkk|kkk..kkk|..kkkk..|.k.kk.k.|...kk...",{k:"currentColor"}));
+const showSettings=on=>{$("settings").hidden=!on;$("gear").setAttribute("aria-expanded",on)};
+$("gear").onclick=()=>showSettings($("settings").hidden);addEventListener("hashchange",()=>showSettings(false));
+let taker="shark";   // or "sub"
+function drawTaker(){["shark","sub"].forEach(k=>{$(k).hidden=k!==taker;$("taker-"+k).setAttribute("aria-pressed",k===taker)})}
+$("taker").onclick=e=>{const b=e.target.closest("[data-taker]");if(!b)return;closeBite();taker=b.dataset.taker;saveChoices()};
 // Day or night. With no choice the sea follows the device.
 let sky="",drawSky;
 {const icon={light:scene("....y....|.y..y..y.|..yyyyy..|..yyyyy..|yyyyyyyyy|..yyyyy..|..yyyyy..|.y..y..y.|....y....",{y:"#f59f00"}),dark:scene("..mmmm...|.mmm.....|mmm......|mmm......|mmm......|mmmm....m|.mmmmmmm.|..mmmmm..|.........",{m:"#e0a100"})};
@@ -525,7 +527,7 @@ const PACE={day:[3,"每日","Every day"],week:[14,"每星期","Every week"],mont
 const bossOf=s=>s.chat&&(!s.project||s.project==="claude.ai")?s.id:"project:"+nameOf(s),hidden=s=>!!(fired[s.id]||fired[bossOf(s)]);
 const staff=l=>(l||[]).filter(s=>!hidden(s)).map(s=>{const agents=s.agents.filter(a=>!fired[s.id+"/"+a.id]),x={...s,agents};x.wait=waiting(x);return x});
 let asking=null;   // the one being fired while the page asks how: {id, failed}
-const ask=(id,at)=>`<div class="ask"><p>${asking.failed?T("停唔到，佢可能已經做完。","Could not stop it. It may have finished."):T("真係停咗佢份工？做到一半嘅嘢唔會還原。","Really stop its work? Half-done changes stay as they are.")}</p><div class="line"><button type="button" data-end="stop" ${at}>${T("停工","Stop work",1)}</button><button class="quiet" type="button" data-end="hide" ${at}>${T("只係收起","Only hide",1)}</button><button class="quiet" type="button" data-end="">${T("取消","Cancel",1)}</button></div></div>`;
+const ask=(id,at)=>`<div class="ask"><p>${asking.failed?T("停唔到，佢可能已經做完。","Could not stop it. It may have finished."):T("真係停咗佢份工？做到一半嘅嘢唔會還原。","Really stop its work? Half-done changes stay as they are.")}</p><div class="line">${asking.failed?`<button type="button" data-end="hide" ${at}>${T("收起佢","Put away",1)}</button>`:`<button type="button" data-end="stop" ${at}>${T("停工","Stop work",1)}</button>`}<button class="quiet" type="button" data-end="">${T("取消","Cancel",1)}</button></div></div>`;
 const fireButton=(id,name,role="",busy=false)=>asking?.id===id?ask(id,`data-id="${esc(id)}" data-name="${esc(name)}" data-role="${role}"`):`<button class="quiet" type="button" data-fire="${esc(id)}"${busy&&S.canStop&&window.stopWork?" data-busy":""} data-role="${role}" data-name="${esc(name)}">${T("炒咗佢","Fire",1)}</button>`;
 // An entry is {name, role}, or only a name in an older browser copy. A boss has no role.
 const firedName=v=>String(v?.name??v),sad=(id,v)=>{const role=ROLES[v?.role]?v.role:id.includes("/")&&!id.startsWith("project:")?"help":"";return animal(!role,role||id,"sad")};
@@ -533,22 +535,15 @@ function leave(id,v){
   const box=$("leave"),f=document.createElement("figure");while(box.children.length>1)box.firstChild.remove();
   f.dataset.id=id;f.style.setProperty("--n",box.children.length);f.innerHTML=`${sad(id,v)}<figcaption><b class="clamp one">${esc(firedName(v))}</b>${T("執緊嘢走…","Packing up…")}</figcaption>`;
   box.append(f);setTimeout(()=>f.remove(),8000)}
-const aboard=new Set(),landed=new Map();   // who is still in the submarine, and where the others were put down
 const inOffice=()=>location.hash==="#office";
-function drawWaiting(){
-  const l=Object.entries(fired).filter(([id,v])=>!v?.stopped&&!v?.eaten&&!aboard.has(id)).reverse().slice(0,innerWidth<=600?1:4),box=$("waiting"),here=new Map([...box.children].map(f=>[f.dataset.id,f]));
-  box.hidden=!l.length&&!inOffice();const keep=new Set(l.map(([id])=>id));here.forEach((f,id)=>{if(!keep.has(id))f.remove()});
-  l.forEach(([id,v],i)=>{if(here.has(id))return;      // those already walking are left alone, so nobody jumps back
-    const f=document.createElement("figure"),t=36+box.children.length*8;f.dataset.id=id;f.style.setProperty("--t",t+"s");f.style.setProperty("--d",`-${landed.has(id)?(landed.get(id)*t).toFixed(1):i*11}s`);landed.delete(id);
-    f.innerHTML=`<figcaption><b class="clamp one">${esc(firedName(v))}</b><button class="quiet" type="button" data-hire="${esc(id)}">${T("請返佢","Hire back",1)}</button></figcaption>${sad(id,v)}`;box.append(f)})}
 function drawFired(){
-  drawWaiting();
+  drawTaker();
   const l=Object.entries(fired).reverse();$("fired").hidden=!l.length;
-  $("fired").innerHTML=`<details data-k="fired"${open.has("fired")?" open":""}><summary>${T(`已炒 ${l.length} 個`,`${l.length} fired`,1)}</summary><p>${T("冇寫「叫咗停工」嘅只係收起，工作會繼續。要停佢，喺 Claude Code 嗰個對話撳 Esc。","Those not marked as told to stop are only hidden, and their work goes on. To stop one, press Esc in its Claude Code conversation.")}</p>${l.map(([id,name])=>`<div class="line"><span class="gone">${sad(id,name)}<span class="clamp">${esc(firedName(name))}${name?.stopped?" · "+T("叫咗停工","told to stop",1):name?.eaten?" · "+T("俾鯊魚食咗","eaten by the shark",1):""}</span></span><button class="quiet" type="button" data-hire="${esc(id)}">${T("請返佢","Hire back",1)}</button></div>`).join("")}</details>`}
+  $("fired").innerHTML=`<details data-k="fired"${open.has("fired")?" open":""}><summary>${T(`已炒 ${l.length} 個`,`${l.length} fired`,1)}</summary><p>${T("冇寫「叫咗停工」嘅只係收起，工作會繼續。要停佢，喺 Claude Code 嗰個對話撳 Esc。","Those not marked as told to stop are only hidden, and their work goes on. To stop one, press Esc in its Claude Code conversation.")}</p>${l.map(([id,name])=>`<div class="line"><span class="gone">${sad(id,name)}<span class="clamp">${esc(firedName(name))}${name?.stopped?" · "+T("叫咗停工","told to stop",1):name?.eaten?" · "+(taker==="sub"?T("俾潛水艇接走咗","taken by the submarine",1):T("俾鯊魚食咗","eaten by the shark",1)):""}</span></span><button class="quiet" type="button" data-hire="${esc(id)}">${T("請返佢","Hire back",1)}</button></div>`).join("")}</details>`}
 const redraw=()=>{drawFired();if(S.tasks)drawTasks();if(S.code){drawCode();drawDoctor()}drawChats();hero()};
 const saveChoices=()=>{if(!S.demo){jot();sendChoices()}redraw()};
 // how: true when the work was told to stop, "eaten" when there was nothing left to stop.
-function fire(d,id,how){const v={name:d.name.slice(0,120),role:d.role};if(how===true)v.stopped=true;if(how==="eaten")v.eaten=true;fired[id]=v;const l=Object.keys(fired);if(l.length>200)delete fired[l[0]];!inOffice()?leave(id,v):how?chomp(id,v):exile(id,v);asking=null;saveChoices()}
+function fire(d,id,how){const v={name:d.name.slice(0,120),role:d.role};if(how===true)v.stopped=true;if(how==="eaten")v.eaten=true;fired[id]=v;const l=Object.keys(fired);if(l.length>200)delete fired[l[0]];!how||!inOffice()?leave(id,v):taker==="sub"?sail(id,v):chomp(id,v);asking=null;saveChoices()}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-fire],[data-hire],[data-end]");if(!b)return;const d=b.dataset;
   if(d.hire){delete fired[d.hire];stir(d.hire);[...$("leave").children].filter(f=>f.dataset.id===d.hire).forEach(f=>f.remove());return saveChoices()}
   if(d.fire){if("busy"in d){asking={id:d.fire};return redraw()}return fire(d,d.fire)}
@@ -805,7 +800,7 @@ const TIDY={
   n:v=>["wake","sleep","done"].includes(v?.v)&&num(v.at)>0?{v:v.v,at:Math.round(v.at)}:null,
   t:v=>typeof v==="string"&&Object.hasOwn(PACE,v)?v:null,
   d:(v,k)=>(k.includes("|")?["yes","no"]:["off"]).includes(v)?v:null,
-  l:(v,k)=>k==="ice"?v==="off"?v:null:k==="sky"?["light","dark"].includes(v)?v:null:k==="cast"&&plain(v)&&(v.boss==="chain"||Object.hasOwn(every,v.boss))&&(v.crew==="chain"||Array.isArray(v.crew)&&v.crew.length)?{boss:v.boss,crew:v.crew==="chain"?"chain":v.crew.filter(x=>typeof x==="string"&&Object.hasOwn(every,x)).slice(0,60)}:null};
+  l:(v,k)=>k==="ice"?v==="off"?v:null:k==="taker"?v==="sub"?v:null:k==="sky"?["light","dark"].includes(v)?v:null:k==="cast"&&plain(v)&&(v.boss==="chain"||Object.hasOwn(every,v.boss))&&(v.crew==="chain"||Array.isArray(v.crew)&&v.crew.length)?{boss:v.boss,crew:v.crew==="chain"?"chain":v.crew.filter(x=>typeof x==="string"&&Object.hasOwn(every,x)).slice(0,60)}:null};
 const tidy=(k,x)=>{if(!/^[fprlntd]:[^]{1,300}$/.test(k)||!Array.isArray(x)||!Number.isInteger(x[0])||x[0]<1)return null;if(x[1]===null)return[x[0],null];const v=TIDY[k[0]](x[1],k.slice(2));return v&&!(Array.isArray(v.crew)&&!v.crew.length)?[x[0],v]:null};
 const tidyBook=b=>Object.fromEntries(Object.entries(plain(b)?b:{}).map(([k,x])=>[k,tidy(k,x)]).filter(([,x])=>x));
 const wins=(a,b)=>!b||a[0]>b[0]||a[0]===b[0]&&JSON.stringify(a[1])>JSON.stringify(b[1]);
@@ -813,7 +808,7 @@ const wins=(a,b)=>!b||a[0]>b[0]||a[0]===b[0]&&JSON.stringify(a[1])>JSON.stringif
 const trim=b=>{let runs=300,rest=800;return Object.fromEntries(Object.entries(b).sort(([a,x],[b,y])=>y[0]-x[0]||(a<b?-1:1)).filter(([k])=>/^d:[^]*\|/.test(k)?runs-->0:rest-->0))};
 let book={};
 const file={send:null,theirs:null,text:"",at:0};
-const looks=()=>({...(sky?{"l:sky":sky}:{}),...(nudge?{"l:ice":nudge}:{}),...(book["l:cast"]||cast.boss!=="chain"||cast.crew!=="chain"?{"l:cast":cast}:{})});
+const looks=()=>({...(sky?{"l:sky":sky}:{}),...(nudge?{"l:ice":nudge}:{}),...(taker==="sub"?{"l:taker":taker}:{}),...(book["l:cast"]||cast.boss!=="chain"||cast.crew!=="chain"?{"l:cast":cast}:{})});
 const keep=()=>{try{localStorage.setItem("book",JSON.stringify(book))}catch{}};
 // Compare what is on the screen with the book, and write down what is different.
 function jot(at=Date.now()){
@@ -823,7 +818,7 @@ function jot(at=Date.now()){
 // Put the book on the screen, oldest choice first.
 function unpack(){
   const lists={f:{},p:{},r:{},n:{},t:{},d:{}};for(const[k,[,v]]of Object.entries(book).reverse())if(v&&lists[k[0]])lists[k[0]][k.slice(2)]=v;
-  fired=lists.f;picks=lists.p;rates=lists.r;naps=lists.n;paces=lists.t;dids=lists.d;nudge=book["l:ice"]?.[1]||"";
+  fired=lists.f;picks=lists.p;rates=lists.r;naps=lists.n;paces=lists.t;dids=lists.d;nudge=book["l:ice"]?.[1]||"";taker=book["l:taker"]?.[1]||"shark";
   if(book["l:sky"]){sky=book["l:sky"][1]||"";drawSky()}
   if(book["l:cast"])Object.assign(cast,structuredClone(book["l:cast"][1]||{boss:"chain",crew:"chain"}));try{localStorage.setItem("sky",sky)}catch{}}
 // Take what is newer from another copy. True if that copy lacks something this one has.
@@ -885,8 +880,8 @@ function example(){
   S.code.forEach(s=>s.wait=waiting(s))}
 function tryOut(on){
   only="";asking=null;
-  if(on){kept={fired,picks,rates,naps,paces,nudge,dids};fired={};picks={};naps={};paces={};nudge="";noted.clear();rates={"example-b":{n:5,why:[]},"example-c":{n:4,why:[]},"example-a":{n:2,why:["cost"]}};S.demo=true;S.live=S.remote=S.canStop=false;example();note("c-note");$("hint").hidden=true}
-  else{({fired,picks,rates,naps,paces,nudge,dids}=kept);noted.clear();S.demo=false;where=S.made=null;S.code=S.projects=S.resting=null;$("c-list").innerHTML=$("projects").innerHTML=$("leave").innerHTML="";drawActivityOff();$("hint").hidden=false;$("title").innerHTML=T("未連接到 Claude","Not connected to Claude");$("stage").innerHTML="";takeChoices(phone.last);drawPhone();watchCode()}
+  if(on){kept={fired,picks,rates,naps,paces,nudge,dids,taker};fired={};picks={};naps={};paces={};nudge="";noted.clear();rates={"example-b":{n:5,why:[]},"example-c":{n:4,why:[]},"example-a":{n:2,why:["cost"]}};S.demo=true;S.live=S.remote=S.canStop=false;example();note("c-note");$("hint").hidden=true}
+  else{({fired,picks,rates,naps,paces,nudge,dids,taker}=kept);noted.clear();S.demo=false;where=S.made=null;S.code=S.projects=S.resting=null;$("c-list").innerHTML=$("projects").innerHTML=$("leave").innerHTML="";drawActivityOff();$("hint").hidden=false;$("title").innerHTML=T("未連接到 Claude","Not connected to Claude");$("stage").innerHTML="";takeChoices(phone.last);drawPhone();watchCode()}
   if(S.code)drawCode();drawDoctor();drawFired();drawPhone();hero()}
 function drawTry(){
   const box=$("try");box.hidden=!S.demo&&(!tried||!!S.code?.length||!!S.chats?.length);
@@ -1001,7 +996,7 @@ addEventListener("resize",()=>{if(inOffice())drawOffice()});
 // and under the ice once it has rested longer than its pace allows, two weeks unless the owner chose another. Any news brings it back to its desk at the next refresh.
 const DAY=86400,idle=s=>Date.now()/1000-s.last,atDesk=s=>idle(s)<DAY;
 const FLOORS={ward:[["醫院","Hospital"],["每個 project 有自己嘅醫生蝦。佢哋會行樓梯落辦公室，同跟開嗰隊傾偈。","Every project has its own doctor shrimp. They take the stairs to the office to talk with their team."]],
-  office:[["辦公室","Office"],["每個 project 一隻老細。撳佢，佢會醒同你講做緊乜。捉起佢，可以餵鯊魚或者流放。","One boss for each project. Pick one and they wake up and tell you what they are doing. Drag them to the shark or the submarine."]],
+  office:[["辦公室","Office"],["每個 project 一隻老細。撳佢，佢會醒同你講做緊乜。捉起佢，拖去海邊就停工。","One boss for each project. Pick one and they wake up and tell you what they are doing. Drag them to the edge of the sea to stop their work."]],
   home:[["屋企","Homes"],["一日冇郁過嘅 project，同等緊下次開工嘅定時任務。有新對話，佢就返工。","Projects without news for a day, and scheduled tasks between two runs. A new message brings them back to work."]],
   ice:[["冰底","Under the ice"],["太耐冇郁嘅 project（預設兩個星期），同停咗好耐嘅定時任務。有新對話，佢就返工。","Projects without news for too long, two weeks unless you chose another pace, and scheduled tasks that were paused long ago. A new message brings them back to work."]]};
 // Everyone who lives in the town: a boss for each project, who speaks for all its conversations, and one
@@ -1320,14 +1315,17 @@ function submarine(){
   for(let y=0;y<H-1;y++)for(let x=0;x<W;x++){if(((x-24)/21)**2+((y-25)/11.5)**2<=1)g[y][x]=y>31?"d":y<17?"h":y===28||y===29?"y":"b";
     for(const[a,b,r]of[[28,23,3.4],[37,24,2.6]]){const f=Math.hypot(x-a,y-b);if(f<=r)g[y][x]=f>r-1.2?"k":x<a&&y<b?"w":"o"}}
   const c=g.map(r=>[...r]);c.forEach((r,y)=>r.forEach((v,x)=>{if(v==="."&&[[0,1],[1,0],[0,-1],[-1,0]].some(([a,b])=>!".k".includes(c[y+a]?.[x+b]??".")))g[y][x]="k"}));
-  const col={k:INK,b:"#e8733a",h:"#f59a63",d:"#a5431d",y:"#f3c84b",o:"#8fd8f2",w:"#ffffff",n:"#1d1420",g:"#2d3a5e",s:"#ffffff"},door=v=>["kkkkkkkkkk",...Array(14).fill("k"+v+"k"),"kkkkkkkkkk"];
+  const col={k:INK,b:"#e8733a",h:"#f59a63",d:"#a5431d",y:"#f3c84b",o:"#8fd8f2",w:"#ffffff",n:"#1d1420"},door=v=>["kkkkkkkkkk",...Array(14).fill("k"+v+"k"),"kkkkkkkkkk"];
   const shut=door("hbbbbbbd");shut[8]="khbbbbkkdk";
-  return cells(g,col)+`<g class="door">${cells(shut,col,10,19)}</g><g class="hole">${cells(door("nnnnnnnn"),col,10,19)}<path fill="${INK}" d="M20 18h5v18h-5z"/><path fill="#e8733a" d="M20 19h4v16h-4z"/></g><g class="boot">${cells("...........|kkk..kkkkkk|kskkkgggggg|ksssgggggggg|kssskkgggggg|kssk..kkkkkk|kkkk.......".split("|"),col,4,24)}</g>`}
+  return cells(g,col)+`<g class="door">${cells(shut,col,10,19)}</g><g class="hole">${cells(door("nnnnnnnn"),col,10,19)}<path fill="${INK}" d="M20 18h5v18h-5z"/><path fill="#e8733a" d="M20 19h4v16h-4z"/></g>`}
 $("shark").innerHTML=`<svg viewBox="0 0 50 36" shape-rendering="crispEdges" aria-hidden="true">${shark(false)}${shark(true)}</svg><p class="sign" id="s-says"></p><div id="bite" role="alertdialog" hidden></div>`;
-$("sub").innerHTML=`<div class="craft"><svg viewBox="0 0 50 38" shape-rendering="crispEdges" aria-hidden="true">${submarine()}</svg></div><p class="sign">${T("流放：收起","Exile: hide")}</p>`;
+$("sub").innerHTML=`<div class="craft"><svg viewBox="0 0 50 38" shape-rendering="crispEdges" aria-hidden="true">${submarine()}</svg></div><p class="sign">${T("潛水艇：停工","Submarine: stop")}</p>`;
+$("taker-shark").insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 50 38" shape-rendering="crispEdges" aria-hidden="true">${shark(false)}</svg>`);$("taker-sub").insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 50 38" class="still" shape-rendering="crispEdges" aria-hidden="true">${submarine()}</svg>`);
+drawTaker();
 const sharkSays=(zh,en)=>$("s-says").innerHTML=T(zh,en);sharkSays("鯊魚：停工","Shark: stop");
-// Both come to the foot of the screen when their own place is out of sight.
-const callPals=()=>{const r=$("shark").getBoundingClientRect(),q=$("sub").getBoundingClientRect();if(r.top<0||Math.max(r.bottom,q.bottom)>innerHeight)document.body.classList.add("near")};
+// The page shows the one the owner chose. It comes to the foot of the screen when its own place is out of sight.
+const pal=()=>$(taker),gape=on=>{$("shark").classList.toggle("open",on);const c=$("sub").firstChild;if(!c.classList.contains("busy"))c.classList.toggle("open",on)};   // a mouth or a door
+const callPals=()=>{const r=pal().getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)document.body.classList.add("near")};
 let pals=0;const sendPals=ms=>{clearTimeout(pals);pals=setTimeout(()=>{if(!drag?.ghost&&!bite&&!$("sub").firstChild.classList.contains("busy"))document.body.classList.remove("near")},ms)};
 // What is left of a meal: crumbs in the colours of whoever was eaten, then a tail, a feeler and a
 // piece of the box, which lie under the shark for a few seconds.
@@ -1341,36 +1339,26 @@ function crumbs(id,v){
   LEFT.forEach((art,n)=>{const w=art.indexOf("|"),x=[41,34,47][n],end=[56,42,68][n];bit(w*2,scene(art,{k:INK,b:c,c:"#c8894f"}),[[x,22,0,0,0],[x,22,0,.01],[(x+end)/2,14,120,.05],[end,37+n%2,n*30+360,.14],[end,37+n%2,n*30+360,.97],[end,37+n%2,n*30+360,1,0]],{duration:6000,delay:500+n*250,easing:"steps(6)"})})}
 function chomp(id,v){callPals();crumbs(id,v);const s=$("shark");s.classList.remove("open");s.classList.add("chomp");sharkSays("嗒嗒嗒…","Munch, munch…");
   setTimeout(()=>{s.classList.remove("chomp");sharkSays("嗝～","Burp!")},1500);setTimeout(()=>sharkSays("鯊魚：停工","Shark: stop"),3500);sendPals(7000)}
-// Exile: the submarine goes down to the seabed, opens its door, kicks them out and comes back. The
-// next passenger waits for it. Nobody walks outside before they have landed.
+// The submarine is for those who find the shark too much, and does the same job. An arm pulls them in,
+// then it dives and comes back empty. The next passenger waits for it.
 const HAND="..kkkkk...|.kwwwwwkkk|kwwkkwwwcc|kwk.kwwwcc|.k.kwwwwcc|.kkwwwwwcc|kwwwwwwkkk|.kkkkkk...";   // a glove that closes to the left
 let trips=Promise.resolve();
-function exile(id,v){aboard.add(id);trips=trips.then(()=>trip(id,v)).catch(()=>{}).then(()=>{aboard.delete(id);drawWaiting();sendPals(0)})}
+function sail(id,v){trips=trips.then(()=>trip(id,v)).catch(()=>{}).then(()=>sendPals(0))}
 async function trip(id,v){
-  const pal=$("sub"),craft=pal.firstChild,rest=ms=>new Promise(r=>setTimeout(r,ms)),go=(el,frames,ms,n)=>el.animate(frames.map(([y,o])=>({transform:`translateY(${y}px)`,offset:o})),{duration:ms,easing:`steps(${n})`,fill:"forwards"});
-  if(!inOffice()||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const guest=()=>{const e=document.createElement("div");e.className="fly";e.innerHTML=sad(id,v);craft.append(e);return e};craft.classList.add("busy");let move,fly,arm;
+  const craft=$("sub").firstChild,rest=ms=>new Promise(r=>setTimeout(r,ms));
+  if(!inOffice()||taker!=="sub"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  craft.classList.add("busy");let dive,fly,arm;
   try{
     // Nobody goes by choice: an arm comes out of the open door, grabs them and, after a tug of war,
     // pulls them in. Each step is [when, where they are, how big, how far the arm reaches].
-    callPals();craft.classList.add("open");fly=guest();fly.classList.add("pulled");arm=document.createElement("div");arm.className="arm";arm.innerHTML=scene(HAND,{k:INK,w:"#ffffff",c:"#f3c84b"});craft.append(arm);
+    callPals();craft.classList.add("open");fly=document.createElement("div");fly.className="fly pulled";fly.innerHTML=sad(id,v);arm=document.createElement("div");arm.className="arm";arm.innerHTML=scene(HAND,{k:INK,w:"#ffffff",c:"#f3c84b"});craft.append(fly,arm);
     const pull=[[0,-62,.62,0],[.14,-62,.62,0],[.3,-62,.62,46],[.4,-62,.62,46],[.52,-44,.62,28],[.62,-58,.62,42],[.7,-42,.62,26],[.8,-52,.62,36],[1,4,.34,0]],how={duration:2000,easing:"steps(24)",fill:"both"};
     arm.animate(pull.map(([at,,,w])=>({width:w+"px",offset:at})),how);
-    await fly.animate(pull.map(([at,x,k])=>({transform:`translate(${x}px,-9px) scale(${k})`,offset:at})),how).finished;arm.remove();
-    fly.remove();craft.classList.remove("open");await rest(250);
-    if(!drag?.ghost&&!bite)document.body.classList.remove("near");
-    $("bed").scrollIntoView({block:"end",behavior:"smooth"});await rest(450);
-    const sand=$("bed").getBoundingClientRect().top+134,deep=Math.max(0,Math.round(sand-craft.getBoundingClientRect().bottom));
-    move=go(craft,[[0,0],[deep*.4,.3],[deep*.32,.4],[deep*.75,.68],[deep*.67,.78],[deep,1]],1900,9);await move.finished;
-    craft.classList.add("open");await rest(350);craft.classList.add("kick");await rest(170);
-    const r=craft.getBoundingClientRect(),p=r.width/50,from=r.left+15*p,to=Math.max(95,from-190),dx=to-from;
-    fly=guest();
-    await fly.animate([[0,-12,.4,0],[dx*.3,-80,.7,-120],[dx*.6,-100,.9,-230],[dx*.85,-50,1,-320],[dx,0,1,-360]].map(([x,y,k,t])=>({transform:`translate(${Math.round(x)}px,${y}px) rotate(${t}deg) scale(${-k},${k})`})),{duration:900,easing:"steps(4)",fill:"forwards"}).finished;
-    // The walk starts where they landed, heading left.
-    const wide=document.documentElement.clientWidth-170;landed.set(id,Math.min(.99,.5+.5*(1-(to-85)/wide)));aboard.delete(id);drawWaiting();fly.remove();
-    await rest(350);craft.classList.remove("open","kick");await rest(250);
-    move=go(craft,[[deep,0],[deep*.45,.5],[deep*.52,.6],[0,1]],1500,9);await move.finished;
-  }finally{arm?.remove();fly?.remove();move?.cancel();craft.classList.remove("busy","open","kick")}}
+    await fly.animate(pull.map(([at,x,k])=>({transform:`translate(${x}px,-9px) scale(${k})`,offset:at})),how).finished;arm.remove();fly.remove();
+    craft.classList.remove("open");await rest(250);craft.classList.add("dive");
+    const go=(a,b)=>craft.firstChild.animate([{transform:`translateY(${a}%)`},{transform:`translateY(${b}%)`}],{duration:1300,easing:"steps(9)",fill:"forwards"});
+    dive=go(0,104);await dive.finished;await rest(900);const up=go(104,0);dive.cancel();dive=up;await up.finished;
+  }finally{arm?.remove();fly?.remove();dive?.cancel();craft.classList.remove("busy","open","dive")}}
 // Tells work to stop: one conversation or agent, or every conversation of a boss that is at work.
 async function halt(id){
   const b=bosses().find(x=>x.id===id);let ok=false;
@@ -1378,7 +1366,7 @@ async function halt(id){
   return ok}
 let drag=null,bite=null;   // drag: who is held. bite: who the shark asks about before a real stop
 const SHOUT=[["救命呀！","Help!"],["放低我呀！","Put me down!"],["唔好呀！","Oh no!"]];
-const over=(x,y)=>["shark","sub"].find(id=>{const r=$(id).getBoundingClientRect();return x>r.left-14&&x<r.right+14&&y>r.top-24&&y<r.bottom+14});
+const over=(x,y)=>{const r=pal().getBoundingClientRect();return x>r.left-14&&x<r.right+14&&y>r.top-24&&y<r.bottom+14};
 // In a full room people overlap, so a finger gets whoever's middle is nearest.
 function hit(e){const el=e.target.closest("[data-who]"),far=x=>{const r=x.getBoundingClientRect();return Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)};
   return!el||!e.clientX&&!e.clientY?el:[...floors[room.floor].box.querySelectorAll(".who")].reduce((a,b)=>far(b)<far(a)?b:a,el)}
@@ -1388,26 +1376,24 @@ addEventListener("pointermove",e=>{
   if(!drag.ghost){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
     const{p,el}=drag,g=drag.ghost=document.createElement("div"),r=el.getBoundingClientRect();closeBite();room.pick="";asking=null;stir(drag.id);drawOffice();
     g.id="ghost";g.setAttribute("aria-hidden","true");g.style.width=Math.max(r.width,64)+"px";g.innerHTML=`<b>${T(...SHOUT[Math.floor(Math.random()*3)],1)}</b>${p.off?offDuty(p.s,"warn"):animal(p.k<0,p.role||(p.s.chat?"chat:":"")+p.s.id,"warn",p.job)}`;
-    document.body.append(g);document.body.classList.add("dragging");el.classList.add("held");callPals();$("shark").classList.add("open")}
+    document.body.append(g);document.body.classList.add("dragging");el.classList.add("held");callPals();gape(true)}
   const w=drag.ghost.offsetWidth;drag.ghost.style.transform=`translate(${Math.round(e.clientX-w*.4)}px,${Math.round(e.clientY-w*.3)}px)`;
-  const at=over(e.clientX,e.clientY);["shark","sub"].forEach(id=>$(id).classList.toggle("over",id===at));
-  const craft=$("sub").firstChild;if(!craft.classList.contains("busy"))craft.classList.toggle("open",at==="sub")});   // the door opens for whoever is held next to it
-function letGo(){const d=drag;drag=null;if(!d?.ghost)return null;d.ghost.remove();d.el.classList.remove("held");document.body.classList.remove("dragging");["shark","sub"].forEach(id=>$(id).classList.remove("over"));$("shark").classList.remove("open");const craft=$("sub").firstChild;if(!craft.classList.contains("busy"))craft.classList.remove("open");sendPals(400);return d}
+  pal().classList.toggle("over",over(e.clientX,e.clientY))});
+function letGo(){const d=drag;drag=null;if(!d?.ghost)return null;d.ghost.remove();d.el.classList.remove("held");document.body.classList.remove("dragging");pal().classList.remove("over");gape(false);sendPals(400);return d}
 addEventListener("pointerup",e=>{if(e.pointerId!==drag?.pointer)return;const d=letGo();if(!d)return;room.dragged=true;setTimeout(()=>room.dragged=false,50);
-  const at=over(e.clientX,e.clientY),p=standing(d.id);if(!at||!p)return;const who={name:p.name,role:p.role||""};
-  if(at==="sub")return fire(who,d.id);
-  // Finished work has nothing to stop. For anything else the shark asks first: a stop cannot be undone.
+  const p=standing(d.id);if(!p||!over(e.clientX,e.clientY))return;const who={name:p.name,role:p.role||""};
+  // Finished work has nothing to stop. For anything else it asks first: a stop cannot be undone.
   const ended=s=>["done","stopped"].includes(s.status)&&!s.wait,busy=p.a?[p.a]:atWork(p.s);
   if(p.s.task?!p.s.task.enabled:p.off||(p.a?ended(p.a):p.s.all.filter(atDesk).every(ended)))return fire(who,d.id,"eaten");
   bite={id:d.id,...who,n:busy.length,no:p.s.task?"task":!S.demo&&!(S.canStop&&window.stopWork&&!p.s.chat)&&"off"};drawBite()});
 addEventListener("pointercancel",letGo);
-function closeBite(){bite=null;$("bite").hidden=true;$("shark").classList.remove("open")}
+function closeBite(){bite=null;$("bite").hidden=true;gape(false)}
 function drawBite(){
-  $("bite").hidden=false;$("shark").classList.add("open");callPals();
-  $("bite").innerHTML=`<h3 class="clamp">${esc(bite.name)}</h3><p>${bite.no==="task"?T("呢度停唔到定時任務。要停佢，去 claude.ai 嘅定時任務暫停。流放只係收起佢。","I cannot stop a scheduled task here. Pause it under scheduled tasks on claude.ai. Exile only hides it."):bite.no==="off"?T("呢度停唔到佢。要喺自己部電腦嘅即時頁面，開啟「真係停工」先得。","I cannot stop this one here. It needs the live page on your computer, with real stop turned on."):bite.no?T("停唔到，佢可能已經停咗手。","Could not stop it. It may have stopped already."):bite.n>1?T(`真係食咗佢？佢 ${bite.n} 個對話仲做緊，會全部叫停，做到一半嘅嘢唔會還原。`,`Really eat this one? It has ${bite.n} conversations at work. All of them will be told to stop, and half-done changes stay as they are.`):T("真係食咗佢？佢仲未做完，做到一半嘅嘢唔會還原。","Really eat this one? The work is not finished, and half-done changes stay as they are.")}</p><div class="line">${bite.no?`<button type="button" data-bite="exile">${T("流放佢","Exile",1)}</button>`:`<button type="button" data-bite="eat">${T("食咗佢","Eat",1)}</button>`}<button class="quiet" type="button" data-bite="">${T("放返佢","Let go",1)}</button></div>`}
+  const eat=taker!=="sub",sure=eat?["真係食咗佢？","Really eat this one?"]:["真係接走佢？","Really take this one away?"];pal().append($("bite"));$("bite").hidden=false;gape(true);callPals();
+  $("bite").innerHTML=`<h3 class="clamp">${esc(bite.name)}</h3><p>${bite.no==="task"?T("呢度停唔到定時任務。要停佢，去 claude.ai 嘅定時任務暫停。收起佢，佢都會照樣開工。","I cannot stop a scheduled task here. Pause it under scheduled tasks on claude.ai. Put away, it still runs."):bite.no==="off"?T("呢度停唔到佢。要喺自己部電腦嘅即時頁面，開啟「真係停工」先得。","I cannot stop this one here. It needs the live page on your computer, with real stop turned on."):bite.no?T("停唔到，佢可能已經停咗手。","Could not stop it. It may have stopped already."):bite.n>1?T(`${sure[0]}佢 ${bite.n} 個對話仲做緊，會全部叫停，做到一半嘅嘢唔會還原。`,`${sure[1]} It has ${bite.n} conversations at work. All of them will be told to stop, and half-done changes stay as they are.`):T(sure[0]+"佢仲未做完，做到一半嘅嘢唔會還原。",sure[1]+" The work is not finished, and half-done changes stay as they are.")}</p><div class="line">${bite.no?`<button type="button" data-bite="hide">${T("收起佢","Put away",1)}</button>`:`<button type="button" data-bite="stop">${eat?T("食咗佢","Eat",1):T("接走佢","Take away",1)}</button>`}<button class="quiet" type="button" data-bite="">${T("放返佢","Let go",1)}</button></div>`}
 $("bite").onclick=async e=>{const b=e.target.closest("[data-bite]"),one=bite;if(!b||!one)return;
   if(!b.dataset.bite){closeBite();return sendPals(100)}
-  if(b.dataset.bite==="exile"){closeBite();return fire(one,one.id)}
+  if(b.dataset.bite==="hide"){closeBite();return fire(one,one.id)}
   b.disabled=true;const ok=S.demo||await halt(one.id);
   if(bite!==one)return ok?fire(one,one.id,true):undefined;
   if(ok){closeBite();fire(one,one.id,true)}else{one.no="failed";drawBite()}};
@@ -1431,7 +1417,7 @@ $("clean").innerHTML=Object.entries(DOCTORS).map(([k,d])=>`<figure>${doctor(k)}<
 $("pets").innerHTML=[[T("而家嘅食物鏈","Current food chain",1),chain],[T("之前嘅海洋生物","Earlier sea life",1),{...past,lobster:pets.lobster,mantis:pets.mantis}],[T("其他動物","Other animals",1),Object.fromEntries(Object.entries(pets).filter(([k])=>k!=="lobster"&&k!=="mantis"))]].map(([title,set],group)=>`<h3>${title}</h3><div class="shelf">`+Object.entries(set).filter(([k])=>k!=="frog").concat(group===2?[["frog",past.frog]]:[]).map(([k,p])=>`<figure><div class="pair">${pet(k,0)}${pet(k,1)}</div><figcaption>${T(k==="krill"?"磷蝦，側身彎住":p.n,EN[k])}</figcaption><button class="pickb" type="button" id="boss-${k}" data-boss="${k}">Boss</button><button class="pickb" type="button" id="crew-${k}" data-crew="${k}">Agent</button></figure>`).join("")+"</div>").join("");
 // Choosing other animals is put away for later. It shows only to those who chose some before, so that they can change back.
 const marks=()=>{$("picker").hidden=cast.boss==="chain"&&cast.crew==="chain";document.querySelectorAll("#cast .pickb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.chain?cast.boss==="chain"&&cast.crew==="chain":b.dataset.boss?cast.boss===b.dataset.boss:cast.crew.includes(b.dataset.crew)&&cast.crew!=="chain"))};marks();
-$("cast").onclick=e=>{const b=e.target.closest(".pickb");if(!b||b.dataset.sky)return;const k=b.dataset.crew;   // day and night have their own
+$("cast").onclick=e=>{const b=e.target.closest(".pickb");if(!b)return;const k=b.dataset.crew;
   if(b.dataset.chain)cast.boss=cast.crew="chain";
   else if(b.dataset.boss)cast.boss=cast.boss===b.dataset.boss?"chain":b.dataset.boss;
   else{const l=cast.crew==="chain"?[]:cast.crew;cast.crew=l.includes(k)?l.filter(x=>x!==k):[...l,k];if(!cast.crew.length)cast.crew="chain"}
@@ -1441,7 +1427,7 @@ document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target
 const run=(c)=>`<div class="line"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${T("複製","Copy")}</button></div>`;
 const box=([title,body])=>`<div class="card plain"><h3>${title}</h3>${body}</div>`,list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 // The latest version. Keep it the same as in agent_monitor.py and CHANGELOG.md, and these lines short.
-const VERSION="0.14.0",NEWS=[["定時任務開完工，會問你做咗未。一撳就答到，唔使打字。","After a scheduled task has run, the page asks whether you did your part. One tap answers."],["每個任務會顯示最近八次答覆。冇答嗰次唔會當你冇做。","Each task shows your last eight answers. A run without an answer never counts as a miss."],["唔使你做嘢嘅任務，撳「唔使問」就唔會再問。","For a task that needs nothing from you, Don't ask ends the question."]];
+const VERSION="0.15.0",NEWS=[["右上角多咗「設定」：語言、天光天黑，同埋邊個負責停工，都喺嗰度揀。","Settings, at the top right, holds the language, day or night, and who stops the work."],["怕血腥？揀潛水艇代替鯊魚。兩個做嘅嘢一樣。","Too much blood? Choose the submarine instead of the shark. Both do the same job."],["流放冇咗。收起咗嘅，去主頁「已炒」請返。","Exile is gone. Hire back whoever was put away from the Fired list on the dashboard."]];
 $("mark").textContent="Krilltown "+VERSION;
 $("news").innerHTML=box([T(`${VERSION} 版有乜新嘢`,`What's new in ${VERSION}`),`<ul>${NEWS.map(x=>`<li>${T(...x)}</li>`).join("")}</ul><p><a href="https://github.com/IsMoNgai/krilltown/blob/main/CHANGELOG.md">${T("睇晒所有版本","See every version")}</a></p>`]);
 $("steps").innerHTML=[
@@ -1478,7 +1464,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy
 const link=(id,on)=>$(id).innerHTML=on?T("已連接","Connected"):T("未連接","Not connected");link("s-link",false);link("c-link",false);
 // Five pages in one file, chosen by the part of the address after #.
 {const views=document.querySelectorAll("[data-view]"),tabs=document.querySelectorAll("#nav a"),show=first=>{const h=location.hash.slice(1),v=[...views].some(x=>x.dataset.view===h)?h:"dashboard";
-  views.forEach(x=>x.hidden=x.dataset.view!==v);tabs.forEach(x=>x.hash==="#"+v?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));v==="office"?$("o-head").after($("try")):$("needs").before($("try"));$("o-card").hidden=true;letGo();closeBite();document.body.classList.remove("near");drawWaiting();drawOffice();if(!first)scrollTo(0,0)};
+  views.forEach(x=>x.hidden=x.dataset.view!==v);tabs.forEach(x=>x.hash==="#"+v?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));v==="office"?$("o-head").after($("try")):$("needs").before($("try"));$("o-card").hidden=true;letGo();closeBite();document.body.classList.remove("near");drawOffice();if(!first)scrollTo(0,0)};
 addEventListener("hashchange",()=>show());show(true)}
 // Pictures for the tabs on a phone.
 {const TABS={dashboard:".....kk.....|....kkkk....|...kkkkkk...|..kkkkkkkk..|.kkkkkkkkkk.|kkkkkkkkkkkk|..kkkkkkkk..|..kkk..kkk..|..kkk..kkk..|..kkk..kkk..|............|............",

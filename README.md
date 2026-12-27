@@ -6,7 +6,7 @@ See what your Claude agents are doing, as a pixel art ocean. Krill in suits are 
 
 *The pictures show sample data. The dashboard speaks Cantonese and English. It was called Claude agents dashboard until version 0.8.0.*
 
-**Latest version: 0.14.0.** See [what's new](CHANGELOG.md).
+**Latest version: 0.15.0.** See [what's new](CHANGELOG.md).
 
 ## Try it in a minute
 
@@ -26,8 +26,10 @@ To see it in the Claude app, on your phone, or with your scheduled tasks and cha
 | **Dashboard** | Who is at work, what needs you, a summary, and a ranking of your bosses |
 | **Office** | The same work as a cartoon you can play with |
 | **Doctor** | How healthy each project is, and how to use fewer tokens |
-| **Characters** | Who is who in the food chain, and day or night |
+| **Characters** | Who is who in the food chain |
 | **Help** | How to connect, what the characters mean, and fixes |
+
+**Settings**, at the top of every page, holds the language, day or night, and who stops the work: a shark or, if you find that too much, a submarine.
 
 ### Dashboard
 
@@ -43,10 +45,10 @@ To see it in the Claude app, on your phone, or with your scheduled tasks and cha
 Each project has one boss here, who speaks for all its conversations, and each scheduled task has a blue one. There are six small offices, and more are added when you have more bosses, up to 20 on a computer and 12 on a phone. Bosses sit with up to four of their agents (two on a phone), and anyone who does not fit is counted.
 
 - **Pick anyone** and they wake up and tell you what they are doing. They stay awake for ten minutes.
-- **Drag them to the submarine** to hide them. It puts them out on the seabed, where they walk with their box until you press **Hire back**. Their work goes on and still uses tokens.
-- **Drag them to the shark** to stop their work. It asks first if the work is not finished. This needs the live page and [your permission](#really-stop-work).
+- **Drag them to the shark** to stop their work. It asks first if the work is not finished. This needs the live page and [your permission](#really-stop-work). Where work cannot be stopped, it says so and offers to put them away instead.
+- **No blood, please:** choose the submarine under Settings. It does the same job, but pulls them in and dives away.
 
-The **Fire** button on the dashboard does the same as these two.
+The **Fire** button on the dashboard does the same. Whoever is put away is in the **Fired** list on the dashboard, where you can hire them back.
 
 ![The floor with the homes, seen through the office and the hospital, with sample data](town.png)
 
@@ -142,7 +144,7 @@ A chat that says nothing for 30 minutes shows as quiet.
 
 A phone cannot reach your computer. In the Claude app on your computer, open the dashboard and turn on **Phone sync** at the bottom of the first page. The same dashboard on your phone then shows the same characters, charts and suggestions. It updates while the dashboard is open on the computer.
 
-Who you fired, your stars, suggestions, characters, who you woke, the pace of each project, your answers about scheduled tasks, and day or night are the same everywhere. The local page and the Claude app share them through a small file on your computer, `~/.claude/dashboard-choices.json`, even without phone sync. The Claude app passes them on to your phone. A change can take about 30 seconds to arrive. The language is chosen on each device.
+Who you fired, your stars, suggestions, characters, who you woke, the pace of each project, your answers about scheduled tasks, the shark or the submarine, and day or night are the same everywhere. The local page and the Claude app share them through a small file on your computer, `~/.claude/dashboard-choices.json`, even without phone sync. The Claude app passes them on to your phone. A change can take about 30 seconds to arrive. The language is chosen on each device.
 
 It saves the titles of projects, conversations and agents, with up to 100 projects that rest at home or under the ice, their states, health, the doctor's report and your choices in your artifact's database. Requests, replies, folders and commands are left out, but a conversation without a title shows the start of its first message. Turning it off deletes everything it saved.
 
@@ -154,7 +156,7 @@ Fire normally only hides someone. To let it stop work too, run this once, then o
 python agent_monitor.py --allow-stop on
 ```
 
-This adds `stop_hook.py` to your Claude Code settings, and Claude Code runs it before every tool call. When you fire someone who is working, or drag them to the shark, the page asks before it stops the work. The work stops at its next tool call, and changes already made stay. Use `--allow-stop off` to take it out. It works on the local page, not in the artifact or on a phone.
+This adds `stop_hook.py` to your Claude Code settings, and Claude Code runs it before every tool call. When you fire someone who is working, or drag them to the shark or the submarine, the page asks before it stops the work. The work stops at its next tool call, and changes already made stay. Use `--allow-stop off` to take it out. It works on the local page, not in the artifact or on a phone.
 
 ### Ask a doctor for a full check-up
 

@@ -42,7 +42,7 @@ Lines in `index.html` are very long. Search by name and cut the result, such as 
 - Dashboard: `drawTasks()`, `drawFired()`, `drawActivity()`, `drawOverview()`, `drawRanking()`, `drawNeeds()`, `alertNew()`, `drawCode()`, `card()`.
 - Doctor: `RX`, `GIST`, `ideas()`, `choose()`, `start()`, `patient()`, `drawDoctor()`.
 - Sync and example: `share()`, `TIDY`, `jot()`, `merge()`, `drawPhone()`, `example()`, `drawTry()`.
-- Office: `block()`, `house()`, `buildRoom()`, `stackUp()`, `stairs()`, `settle()`, `people()`, `stand()`, `drawOffice()`, `drawCard()`, `asks()`, `track()`, `reply()`, `drawDid()`, `asked()`, `drawThaw()`, `liven()`, `tick()`, `children()`, `rounds()`, `moved()`, `placeCard()`, `away()`, `trip()`, `hit()`, `letGo()`, `drawBite()`.
+- Office: `block()`, `house()`, `buildRoom()`, `stackUp()`, `stairs()`, `settle()`, `people()`, `stand()`, `drawOffice()`, `drawCard()`, `asks()`, `track()`, `reply()`, `drawDid()`, `asked()`, `drawThaw()`, `liven()`, `tick()`, `children()`, `rounds()`, `moved()`, `placeCard()`, `away()`, `sail()`, `trip()`, `hit()`, `letGo()`, `drawBite()`.
 - The rest: `hero()`, the help page (`VERSION`, `NEWS`), `drawChats()`, the connectors.
 
 In `agent_monitor.py`: `Transcript` reads one record, `checkup()` is the doctor, `Monitor.snapshot()` is what the page gets, `make_handler()` serves the local page and `serve_mcp()` the Claude app.
@@ -95,8 +95,10 @@ Results on GitHub can be read without signing in, 60 times an hour: `https://api
 - `hello()` is the first message for a project that is picked up again. It asks where the work stopped and for one small step, and must keep telling Claude to change nothing yet.
 - `Monitor.resting()` sends one line for each project that rests, whatever period is chosen, by the time of the last message and never by the date of the file, which an app update can change. It holds titles only, so it may be synced.
 - No project may get lost: that is what the town is for. Claude Code deletes conversations after 30 days, so `Monitor.remember()` keeps the folder, name and last use of each project in `dashboard-projects.json`. Never add what was said. `labels()` makes a name longer when two folders share it. Whoever does not fit on a floor is listed in `#o-more`.
-- `#waiting` is the walk outside. It holds those who were exiled, never those the shark ate.
-- Dragging someone (`drag`, `letGo()`) to `#shark` stops the work, and to `#sub` hides it. `crumbs()` leaves the remains of a meal: keep them cartoon scraps, never gore. The submarine opens its door as soon as someone is held next to it. `trip()` plays the rest; `aboard` keeps its passengers out of `#waiting` until they land, and the hiding itself is immediate. The shark must ask (`drawBite()`) before stopping work that is not finished, since a slip of the hand cannot be undone. Finished work is only marked `eaten`. Both stay in the fired list on the dashboard. Every drag also has a button in the speech box.
+- `taker` is who stops the work: `shark`, or `sub` for those who find that too much. The page shows only that one (`drawTaker()`), and both do the same job. Until 0.14.0 the submarine only hid people and put them out for a walk; that is gone.
+- Dragging someone (`drag`, `letGo()`) to it stops the work. It opens its mouth or its door while someone is held (`gape()`). It must ask (`drawBite()`) before stopping work that is not finished, since a slip of the hand cannot be undone. Finished work is only marked `eaten`, whoever took it. Where work cannot be stopped it says why, and offers to put them away.
+- `chomp()` and `crumbs()` play the meal: keep the remains cartoon scraps, never gore. `sail()` and `trip()` play the submarine, one passenger after another; the choice itself is immediate. Everyone stays in the fired list on the dashboard.
+- Settings (`#settings`, opened by `#gear`) holds the language, `taker`, and day or night. Small choices of taste belong there.
 
 ## How the doctor works
 
@@ -124,7 +126,6 @@ Results on GitHub can be read without signing in, 60 times an hour: `https://api
 - `jobs` is the boss's report: one entry per request with its first line, `gist()` of the last answer, tokens, actions, files and agents. It comes from the records, so it costs no tokens. It holds requests and replies, so it must never be synced. Marks for a job are kept as `session|job` and average into the boss.
 - `rates` holds the owner's stars and `WHY` codes by session, saved and synced in the `book`. `care()` turns a project's average into the number of doctors and how often a check-up is due. The page only reminds: it never starts a check-up.
 - `opens()` makes `claude://code/new?q=…&folder=…` links, for `start()` and for waking a project, on the local page only. They fill in a new conversation in the desktop app and never send it. Keep it that way.
-- `drawWaiting()` shows those who are hidden, not those told to stop, in `#waiting`. It redraws only on a change, so that nobody jumps back.
 - `NOTES` drops the app's own notes in front of a first message. Without it, sessions started by another session were taken for unused.
 
 ## Connectors
@@ -140,7 +141,7 @@ Chats on claude.ai cannot be listed, so each writes one document in the artifact
 ## Phone sync and firing
 
 - `share()` in `index.html` writes `phone/summary` in the artifact's database while the page is open on the computer. `drawPhone()` fills `S.code` and `S.projects` from it where the computer cannot be reached (`S.remote`), so every device draws the same page. It stays off until the owner turns it on. The `slim…()` functions run on the way out and on the way in: never add prompts, replies, paths or commands.
-- `book` in `index.html` holds every choice (`fired`, `picks`, `rates`, `naps`, `paces`, `nudge`, `dids`, `cast`, `sky`) as `key -> [when, value]`, with `null` for one taken back. `saveChoices()` calls `jot()`, which finds what changed. For each key the newest wins, so never save a whole list at once. A new kind of choice needs an entry in `TIDY`, `jot()`, `unpack()` and `clean_choices()`. Answers about runs are many, so `trim()` and `clean_choices()` count them apart.
+- `book` in `index.html` holds every choice (`fired`, `picks`, `rates`, `naps`, `paces`, `nudge`, `dids`, `cast`, `sky`, `taker`) as `key -> [when, value]`, with `null` for one taken back. `saveChoices()` calls `jot()`, which finds what changed. For each key the newest wins, so never save a whole list at once. A new kind of choice needs an entry in `TIDY`, `jot()`, `unpack()` and `clean_choices()`. Answers about runs are many, so `trim()` and `clean_choices()` count them apart.
 - The book lives in `localStorage`, in `phone/choices`, and in `~/.claude/dashboard-choices.json`. `Monitor.choose()` writes that file for the local page (`/api/choices`) and the Claude app (`save_choices`), one writer at a time. The page in the Claude app passes changes between the file and the database.
 - A synced `stopped` or `eaten` is only a mark. It must never stop work.
 - Suggestions are the owner's choice: `picks` holds `yes` or `no`, and `ideas()` lists what is open. Accepting only builds text to paste into Claude Code. A skipped one is hidden, does not change the hearts, and can be taken back.

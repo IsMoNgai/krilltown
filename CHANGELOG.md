@@ -2,6 +2,21 @@
 
 The newest version is at the top. Versions are numbered `major.minor.patch`: patch for fixes, minor for new features, major when you have to set something up again. Until 1.0.0, some parts have not been tried on every system; see [Limits](https://github.com/IsMoNgai/krilltown/blob/main/README.md#limits).
 
+## 0.15.0 (2026-12-27)
+
+One Settings button for matters of taste, and a gentler way to stop work.
+
+### Added
+- **Settings**, at the top of every page, holds the language, day or night, and who stops the work.
+- Choose between the shark and the submarine. Both do the same job, and only one of them shows. The submarine pulls the worker in, dives and comes back, and leaves no crumbs. Both ask first if the work is not finished.
+- Your choice is the same on every device. The language is still chosen on each one.
+
+### Changed
+- Day or night moved from the Characters page to Settings.
+
+### Removed
+- Exile, where the submarine only hid someone and put them out for a walk on the seabed. Where work can be stopped, Fire now stops it or leaves it alone. Finished work is put away as before, and where work cannot be stopped, Fire still only hides it. Whoever is put away is in the Fired list on the dashboard, where you can hire them back.
+
 ## 0.14.0 (2026-12-26)
 
 A scheduled task can remind you, but Claude cannot see whether you did your part. Now you can tell it with one tap.
