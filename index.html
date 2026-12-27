@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Krilltown</title>
+<meta name="description" content="Your Claude agents as a pixel art town under the sea. See who is at work, who needs you, and which projects you forgot.">
+<meta property="og:title" content="Krilltown: your Claude agents as a town under the sea"><meta property="og:description" content="See who is at work, who needs you, and which projects you forgot. Try the demo in your browser."><meta property="og:image" content="https://ismongai.github.io/krilltown/office.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Krilltown, a live dashboard of Claude agents, in Cantonese or English. The first page lists Claude Code sessions with every agent they spawned, and scheduled tasks with their timing, last run and instructions. On the Doctor page, a cleaner shrimp in a white coat counts tokens and suggests ways to use fewer. Other pages pick the characters and explain how to connect it. It looks like a pixel art ocean, where krill in suits are the bosses and plankton are their agents. Also an agent monitor or mission control page.">
 <script>
 // Chinese or English: the last choice, or else the browser's language.
@@ -155,7 +157,7 @@ code{font:inherit}button{font:inherit;min-height:44px;padding:8px 18px;border:0;
 <button class="pickb" type="button" id="gear" aria-expanded="false" aria-controls="settings"><span class="t i"><span lang="zh-HK">設定</span><span lang="en">Settings</span></span></button>
 <div class="sign" id="settings" hidden><div><h2><span class="t"><span lang="zh-HK">語言</span><span lang="en">Language</span></span></h2><div class="pick" id="say" role="group" aria-label="語言 Language"><button class="pickb" type="button" id="say-zh" data-say="zh">中文</button><button class="pickb" type="button" id="say-en" data-say="en">English</button></div></div>
 <div><h2><span class="t"><span lang="zh-HK">邊個負責停工？</span><span lang="en">Who stops the work?</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">兩個做嘅嘢一樣。潛水艇冇咁血腥。</span><span lang="en">Both do the same. The submarine is gentler.</span></span></p><div class="pick" id="taker" role="group" aria-label="邊個負責停工 Who stops the work"><button class="pickb" type="button" id="taker-shark" data-taker="shark"><span class="t i"><span lang="zh-HK">鯊魚</span><span lang="en">Shark</span></span></button><button class="pickb" type="button" id="taker-sub" data-taker="sub"><span class="t i"><span lang="zh-HK">潛水艇</span><span lang="en">Submarine</span></span></button></div></div>
-<div><h2><span class="t"><span lang="zh-HK">搞笑版</span><span lang="en">Wild mode</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">成人笑料：得閒嘅蝦喺辦公室開華爾街式派對，有白粉、雪茄同撒銀紙。有細路嘅屋企就冇。</span><span lang="en">Adult humour: whoever is free parties like Wall Street in the office, with white powder, cigars and flying cash. Never at home, where the little ones are.</span></span></p><div class="pick" id="wild" role="group" aria-label="搞笑版 Wild mode"><button class="pickb" type="button" id="wild-off" data-wild=""><span class="t i"><span lang="zh-HK">熄</span><span lang="en">Off</span></span></button><button class="pickb" type="button" id="wild-on" data-wild="on"><span class="t i"><span lang="zh-HK">開</span><span lang="en">On</span></span></button></div></div>
+<div><h2><span class="t"><span lang="zh-HK">搞笑版</span><span lang="en">Wild mode</span></span></h2><p class="dim"><span class="t"><span lang="zh-HK">成人笑料：辦公室變晒華爾街交易大堂，個個互相大嗌，冇人瞓覺，仲有白粉、雪茄同撒銀紙。有細路嘅屋企就冇。</span><span lang="en">Adult humour: the office turns into a Wall Street trading floor. Everyone shouts and nobody sleeps, with white powder, cigars and flying cash. Never at home, where the little ones are.</span></span></p><div class="pick" id="wild" role="group" aria-label="搞笑版 Wild mode"><button class="pickb" type="button" id="wild-off" data-wild=""><span class="t i"><span lang="zh-HK">熄</span><span lang="en">Off</span></span></button><button class="pickb" type="button" id="wild-on" data-wild="on"><span class="t i"><span lang="zh-HK">開</span><span lang="en">On</span></span></button></div></div>
 <div><h2><span class="t"><span lang="zh-HK">海嘅時間</span><span lang="en">Time of day</span></span></h2><div class="pick" id="sky" role="group" aria-label="海嘅時間 Time of day"><button class="pickb" type="button" id="sky-day" data-sky="light"><span class="t i"><span lang="zh-HK">天光</span><span lang="en">Day</span></span></button><button class="pickb" type="button" id="sky-night" data-sky="dark"><span class="t i"><span lang="zh-HK">天黑</span><span lang="en">Night</span></span></button><button class="pickb" type="button" id="sky-auto" data-sky=""><span class="t i"><span lang="zh-HK">跟裝置</span><span lang="en">Match device</span></span></button></div></div></div></header>
 <main>
 <div data-view="dashboard">
@@ -250,7 +252,8 @@ body.dragging{user-select:none;cursor:grabbing}
 .iso .cube,.iso .chips,.iso .gag{position:absolute;left:50%;bottom:calc(var(--u)*-6);width:calc(var(--u)*38);margin-left:calc(var(--u)*-19);pointer-events:none}
 .iced>svg:first-child *{animation:none!important}.iced .zz{display:none}.cube .star{opacity:0}
 .on .iced>svg:first-child{animation:shiver .2s step-end 9}.on .cube{animation:freeze 2.4s steps(8) both}.on .cube .star{animation:star 7s step-end 2.4s infinite}.on .chips{animation:chip .3s steps(3)}
-.puff{animation:puff 1.2s steps(4) infinite}.note{animation:note 1.6s steps(8) infinite}.powder>svg:first-child{animation:sniff .5s step-end infinite}.thump>svg:first-child{animation:hop .4s step-end infinite}
+.puff{animation:puff 1.2s steps(4) infinite}.note{animation:note 1.6s steps(8) infinite}.powder>svg:first-child{animation:sniff .5s step-end infinite}.loud>svg:first-child{animation:hop .3s step-end infinite}.hand{animation:slap .5s step-end infinite}.slapped>svg:first-child{animation:reel .3s step-end 3}.iso .loud .mood{width:calc(var(--u)*21)}
+@keyframes slap{0%{transform:translate(-9px,-6px)}40%{transform:translate(-3px,-2px)}60%{transform:translate(4px,2px)}80%{transform:none}}@keyframes reel{0%{transform:translate(4px,2px)}35%{transform:translate(-3px,0)}70%{transform:translate(2px,1px)}}
 @keyframes puff{from{opacity:.95}to{opacity:0;transform:translate(2px,-5px)}}@keyframes note{from{transform:translateY(-6px)}to{transform:translateY(38px)}}@keyframes sniff{40%{transform:translate(3px,3px)}70%{transform:translate(3px,1px)}}
 @keyframes shiver{50%{transform:translateX(2px)}}@keyframes freeze{0%,25%{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes star{0%,4%{opacity:1}2%,6%{opacity:0}}@keyframes chip{from{transform:translateY(-14px)}}
 :root{--c-a:light-dark(#f2fbf7,#7fa79c);--c-b:light-dark(#d5efe5,#6f978c);--c-s:light-dark(#8fc4b3,#2f5a50);--c-l:light-dark(#e3f5ee,#56867a);--c-r:light-dark(#cbe8dd,#487468);--h-a:light-dark(#f7e2ae,#84704a);--h-b:light-dark(#efd699,#786540);--h-s:light-dark(#c0925a,#4a3a26);--g-a:light-dark(#bfe3a4,#55784f);--g-b:light-dark(#aed894,#4c6e47);--g-s:light-dark(#79ad66,#324c33);--i-a:light-dark(#e9f8fe,#6c9fc2);--i-b:light-dark(#d6f0fb,#6293b7);--i-s:light-dark(#86bfdb,#274f6e);--i-l:light-dark(#c9e9f6,#477ca0);--i-r:light-dark(#aedaee,#3a6c90)}
@@ -440,7 +443,7 @@ const showSettings=on=>{$("settings").hidden=!on;$("gear").setAttribute("aria-ex
 $("gear").onclick=()=>showSettings($("settings").hidden);addEventListener("hashchange",()=>showSettings(false));
 let taker="shark";   // or "sub"
 let wild="";   // "on" for those who want the party in the office. It is off for everyone else.
-function drawTaker(){for(const k of["off","on"])$("wild-"+k).setAttribute("aria-pressed",k===(wild||"off"));["shark","sub"].forEach(k=>{$(k).hidden=k!==taker;$("taker-"+k).setAttribute("aria-pressed",k===taker)})}
+function drawTaker(){$("wild").parentElement.hidden=!!S.demo;for(const k of["off","on"])$("wild-"+k).setAttribute("aria-pressed",k===(wild||"off"));["shark","sub"].forEach(k=>{$(k).hidden=k!==taker;$("taker-"+k).setAttribute("aria-pressed",k===taker)})}
 $("taker").onclick=e=>{const b=e.target.closest("[data-taker]");if(!b)return;closeBite();taker=b.dataset.taker;saveChoices()};
 $("wild").onclick=e=>{const b=e.target.closest("[data-wild]");if(!b)return;wild=b.dataset.wild;saveChoices()};
 // Day or night. With no choice the sea follows the device.
@@ -545,7 +548,7 @@ function leave(id,v){
   const box=$("leave"),f=document.createElement("figure");while(box.children.length>1)box.firstChild.remove();
   f.dataset.id=id;f.style.setProperty("--n",box.children.length);f.innerHTML=`${sad(id,v)}<figcaption><b class="clamp one">${esc(firedName(v))}</b>${T("執緊嘢走…","Packing up…")}</figcaption>`;
   box.append(f);setTimeout(()=>f.remove(),8000)}
-const inOffice=()=>location.hash==="#office";
+const inOffice=()=>!$("town").closest("[data-view]").hidden;
 function drawFired(){
   drawTaker();
   const l=Object.entries(fired).reverse();$("fired").hidden=!l.length;
@@ -872,20 +875,22 @@ const drawActivityOff=()=>{S.over=null;for(const id of["activity","overview","ra
 $("share").onclick=async e=>{const b=e.target.closest("[data-phone]");if(!b||!phone.ref)return;b.disabled=true;clearTimeout(phone.timer);phone.timer=0;
   try{if(b.dataset.phone==="on"){await phone.ref.set({on:true,updated:new Date().toISOString()});phone.on=true;phone.sent="";phone.at=0;share();shareChoices()}
     else{phone.on=false;phone.ask?.(false);await phone.ref.delete();await phone.choices.delete()}}catch{}drawPhone()};
+// On GitHub Pages this page is the public demo, or with ?demo anywhere else. It opens the example at once, in the office.
+const SHOWROOM=!window.claude&&(/\.github\.io$/.test(location.hostname)||location.search==="?demo");
 // Made-up work for someone who has nothing connected yet. It is never saved, synced or mixed with real data.
 let kept=null,tried=false;
-const sampleOver=()=>{const[now,before]=({1:[[3,2,5,150000],[2,1,4,96000]],7:[[3,2,8,202000],[2,4,11,260000]]}[days]||[[3,2,14,220000],[4,5,19,310000]]).map(([sessions,agents,hours,tokens])=>({sessions,agents,hours,tokens}));return{hours:days*24,now,before,usage:{now:150000,limit:0,most:210000}}};
+const sampleOver=()=>{const[now,before]=({1:[[3,6,5,150000],[2,1,4,96000]],7:[[3,6,8,202000],[2,4,11,260000]]}[days]||[[3,6,14,220000],[4,5,19,310000]]).map(([sessions,agents,hours,tokens])=>({sessions,agents,hours,tokens}));return{hours:days*24,now,before,usage:{now:150000,limit:0,most:210000}}};
 function example(){
-  const zh=document.documentElement.dataset.show==="zh",L=(a,b)=>zh?a:b,now=Date.now()/1000,h=Math.floor(now/3600),tk=(fresh,context)=>({fresh,context,turns:9,reused:fresh*6,output:0,peak:context});
+  const zh=document.documentElement.dataset.show==="zh",L=(a,b)=>(zh?a:b).replace(SHOWROOM?/^(示範：|Example: )/:"",""),now=Date.now()/1000,h=Math.floor(now/3600),tk=(fresh,context)=>({fresh,context,turns:9,reused:fresh*6,output:0,peak:context});
   const ag=(id,type,task,status,verb,detail,age=300)=>({id,type,task,prompt:"",status,current:verb?{verb,detail}:null,text:"",recent:[],started:now-age,last:now-5,tokens:tk(9000,20000),work:"code"});
   const hours=(...l)=>Object.fromEntries(l.map(([back,n])=>[h-back,n])),well=(verdict,fresh,findings=[])=>({verdict,fresh,reused:fresh*6,load:fresh,waste:fresh*findings.reduce((n,f)=>n+f.percent,0)/100,turns:20,findings});
   const se=(id,project,title,o)=>({id:"example-"+id,project,title,prompt:"",cwd:"",text:"",agents:[],started:now-2400,last:now-5,status:"running",current:null,needs:null,...o});
   const job=(n,ask,result,tokens,actions,files,agents)=>({id:String(n),at:now-(3-n)*2400,ask,result,tokens,actions,files,agents});
   const shop=L("示範：網上舖頭","Example: web shop"),essay=L("示範：讀書報告","Example: book report"),game=L("示範：小遊戲","Example: small game");
-  S.code=[se("a",shop,L("整購物車頁面","Build the shopping cart page"),{current:{verb:"改緊",detail:"cart.html"},tokens:tk(120000,320000),team:{tokens:138000,actions:74,files:6,agents:2},jobs:[job(2,L("整購物車頁面","Build the cart page"),L("頁面做好，仲測試緊結帳。","The page is ready. Testing the checkout."),98000,52,4,2),job(1,L("修正手機版個 menu","Fix the menu on phones"),L("修正咗，手機撳得返。","Fixed. It opens on phones again."),40000,22,2,0)],hours:hours([0,40],[1,22],[26,30],[50,12]),health:well("heavy",120000,[{code:"context",weight:9,tokens:320000,percent:28}]),
-      agents:[ag("1","Explore",L("搵晒所有價錢計算","Find every price calculation"),"running","讀緊","prices.js"),ag("2","general-purpose",L("測試結帳","Test the checkout"),"running","行緊指令","npm test")]}),
+  S.code=[se("a",shop,L("整購物車頁面","Build the shopping cart page"),{current:{verb:"改緊",detail:"cart.html"},tokens:tk(120000,320000),team:{tokens:138000,actions:74,files:6,agents:4},jobs:[job(2,L("整購物車頁面","Build the cart page"),L("頁面做好，仲測試緊結帳。","The page is ready. Testing the checkout."),98000,52,4,4),job(1,L("修正手機版個 menu","Fix the menu on phones"),L("修正咗，手機撳得返。","Fixed. It opens on phones again."),40000,22,2,0)],hours:hours([0,40],[1,22],[26,30],[50,12]),health:well("heavy",120000,[{code:"context",weight:9,tokens:320000,percent:28}]),
+      agents:[ag("1","Explore",L("搵晒所有價錢計算","Find every price calculation"),"running","讀緊","prices.js"),ag("2","general-purpose",L("測試結帳","Test the checkout"),"running","行緊指令","npm test"),ag("3","general-purpose",L("分析運費數據","Analyse the shipping data"),"running","讀緊","shipping.csv"),ag("4","general-purpose",L("寫退貨文件","Draft the returns page"),"running","寫緊","returns.md")]}),
     se("b",essay,L("寫第二章重點","Summarise chapter two"),{status:"running",needs:"answer",last:now-200,tokens:tk(30000,45000),team:{tokens:30000,actions:23,files:1,agents:0},hours:hours([0,9],[27,14]),health:well("fine",30000)}),
-    se("c",game,L("加最高分紀錄","Add a high score table"),{status:"done",last:now-900,text:L("做好，測試通過。","Done, and the tests pass."),tokens:tk(52000,80000),team:{tokens:52000,actions:49,files:4,agents:0},hours:hours([0,6],[3,25],[74,18]),health:well("watch",52000,[{code:"reread",weight:4,tokens:9000,times:5,percent:12}])})];
+    se("c",game,L("加最高分紀錄","Add a high score table"),{status:"done",last:now-900,text:L("做好，測試通過。","Done, and the tests pass."),tokens:tk(52000,80000),agents:[ag("5","Plan",L("計劃計分方法","Plan the scoring"),"done"),ag("6","general-purpose",L("整排行榜畫面","Build the score screen"),"done")],team:{tokens:52000,actions:49,files:4,agents:2},hours:hours([0,6],[3,25],[74,18]),health:well("watch",52000,[{code:"reread",weight:4,tokens:9000,times:5,percent:12}])})];
   S.projects=[[shop,"web","a"],[essay,"writing","b"],[game,"code","c"]].map(([name,kind,id])=>({name,kind,report:null,sessions:["example-"+id]}));
   S.over=sampleOver();
   const trip=L("示範：旅行計劃","Example: trip plan");
@@ -901,7 +906,7 @@ function tryOut(on){
   if(S.code)drawCode();drawDoctor();drawFired();drawPhone();hero()}
 function drawTry(){
   const box=$("try");box.hidden=!S.demo&&(!tried||!!S.code?.length||!!S.chats?.length);
-  const next=S.demo?`<div class="line"><b>${T("示範：全部都係作出嚟","Example: all of this is made up")}</b><button class="quiet" type="button" data-try="">${T("離開示範","Leave the example",1)}</button></div>`:`<div class="line"><span>${T("未有嘢睇？睇下佢開工嘅樣。","Nothing here yet? See how it looks at work.")}</span><button type="button" data-try="1">${T("睇示範","Show an example",1)}</button></div>`;
+  const next=SHOWROOM&&S.demo?`<div class="line"><b>${T("示範：全部都係作出嚟","Demo: all of this is made up")}</b><a class="go" href="https://github.com/IsMoNgai/krilltown#try-it-in-a-minute">${T("睇自己嘅 agents","See your own agents",1)}</a></div>`:S.demo?`<div class="line"><b>${T("示範：全部都係作出嚟","Example: all of this is made up")}</b><button class="quiet" type="button" data-try="">${T("離開示範","Leave the example",1)}</button></div>`:`<div class="line"><span>${T("未有嘢睇？睇下佢開工嘅樣。","Nothing here yet? See how it looks at work.")}</span><button type="button" data-try="1">${T("睇示範","Show an example",1)}</button></div>`;
   if(box.innerHTML!==next)box.innerHTML=next}
 $("try").onclick=e=>{const b=e.target.closest("[data-try]");if(b)tryOut(!!b.dataset.try)};
 // The office. World places are (i, j, z): i runs down to the right, j down to the left, z is height.
@@ -931,7 +936,9 @@ const GAGS=Object.fromEntries(Object.entries({
   powder:puff(9,-13,0)+puff(12,-16,1)+puff(6,-17,2)+fill("#ffffff","M8 -14h2v2h-2zM11 -12h1v1h-1z"),
   cigar:fill(INK,"M8 -18h9v4h-9z")+fill("#8a5a34","M8 -17h6v2h-6z")+fill("#f3b52c","M11 -17h1v2h-1z")+fill("#ff6a5d","M14 -17h2v2h-2z")+puff(15,-21,0)+puff(14,-26,1)+puff(16,-31,2),
   cash:[[-17,-34],[-6,-37],[7,-35],[-12,-26],[11,-27],[1,-30],[-18,-20]].map(([x,y],n)=>NOTE(x,y,n)).join(""),
-  thump:""}).map(([k,art])=>[k,`<svg class="gag" viewBox="-19 -38 38 48" shape-rendering="crispEdges">${art}</svg>`]));
+  slap:`<g class="hand">${fill(INK,"M8 -24h2v-2h2v-1h2v1h1v-1h2v1h1v1h2v9h-1v2h-2v2h-7v-2h-2v-3h-2v-3h2z")}${fill("#ffffff","M10 -23h2v-2h2v2h1v-2h2v2h1v-1h1v8h-1v2h-2v2h-5v-2h-2v-3h-1v-1h2z")}</g>`,
+  speech:fill(INK,"M8 -18h4v-2h3v-2h4v12h-4v-2h-3v-2h-4z")+fill("#f3b52c","M9 -17h4v-2h3v-2h1v10h-1v-2h-3v-2h-4z")+fill("#ffffff","M17 -21h1v10h-1z"),
+  row:""}).map(([k,art])=>[k,`<svg class="gag" viewBox="-19 -38 38 48" shape-rendering="crispEdges">${art}</svg>`]));
 const SHELF=n=>block(0,0,0,10,n,30,...wood)+[4,13,22].map(z=>{let o="";for(let j=2;j<n-3;j+=4)o+=block(8,j,z,2,4,6,"#fff",["#e8505b","#f3b52c","#3f9d6b","#4a7fc1"][(j/2+z)%4],["#e8505b","#f3b52c","#3f9d6b","#4a7fc1"][(j/2+z)%4],"");return o}).join("");
 // A piece of furniture, or a person, stands in its own element, so that nearer ones cover those behind.
 const put=(cls,i,j,z,html,deep,at)=>{const[x,y]=iso(i,j,z);return`<div class="${cls}" style="--x:${x+at.x};--y:${y+at.y};--n:1;z-index:${Math.round(deep)}" aria-hidden="true"><svg viewBox="0 0 1 1" shape-rendering="crispEdges">${html}</svg></div>`};
@@ -1029,7 +1036,7 @@ function buildRoom(kind,cols,rows,info){
     else{const[i,j]=bedAt(n,0),w=Math.min(56,BAY[0]-16),d=Math.min(40,BAY[1]-14);
       out.push(put("set",i-20,j-d/2,0,DEN(w,d),i+j-20,at));if(!info[n])out.push(put("set",i+2,j-d/2+6,0,SNOW(w-24,d-8),i+j+14,at))}});
   const far=[[I-16,2],[2,J-16]];
-  if(kind==="office"){out.push(put("set",I-14,2,0,PLANT,I-8,at),put("set",2,J-14,0,PLANT,J-8,at),put("set",2,BAY[1]-4,0,wild?PARTY:COOLER,BAY[1]+10,at));if(BAY[1]>=80)out.push(put("set",0,J-46,0,SHELF(26),J-32,at))}
+  if(kind==="office"){out.push(put("set",I-14,2,0,PLANT,I-8,at),put("set",2,J-14,0,PLANT,J-8,at),put("set",2,BAY[1]-4,0,wild?PARTY:COOLER,BAY[1]+10,at),...wild?Array.from({length:cols*rows*2},(_,n)=>put("set",(n*37%(cols*10)+.5)*BAY[0]/10,(n*53%(rows*10)+.5)*BAY[1]/10,30,NOTE(0,-26,n),999,at)):[]);if(BAY[1]>=80)out.push(put("set",0,J-46,0,SHELF(26),J-32,at))}
   else if(kind==="home")out.push(...village(f,info,at));
   else far.forEach(([i,j])=>out.push(put("set",i,j,0,kind==="ice"?ICEROCK:PLANT,i+j+6,at)));
   f.people.forEach(vanish);f.box.innerHTML=out.join("");f.box.style.setProperty("--w0",I+J+8);f.box.style.setProperty("--h0",(I+J)/2+WALL+20);f.people.clear()}
@@ -1175,7 +1182,8 @@ function people(kind,here){
   f.people.forEach((v,id)=>{if(!here.has(id)){vanish(v);f.people.delete(id)}});
   here.forEach((p,id)=>{
     let v=f.people.get(id);if(!v){v={id,kind,host:kind,el:document.createElement("button"),kids:[],mood:"",tired:Date.now()+Math.random()*9e3};v.el.type="button";v.el.className="who";v.el.dataset.who=id;f.box.append(v.el);if(p.k<0){v.tag=document.createElement("div");v.tag.className="name";f.box.append(v.tag)}f.people.set(id,v)}
-    v.picked=room.pick===id;if(v.picked)stir(id);v.free=!!p.doc||p.st==="rest";v.p=p;v.st=v.free&&(kind==="ice"?v.picked:room.awake.get(id)>Date.now())?"":p.st;
+    v.picked=room.pick===id;if(v.picked)stir(id);v.free=!!p.doc||p.st==="rest";v.p=p;v.st=v.free&&(kind==="ice"?v.picked:wild&&kind==="office"&&!(v.doze>Date.now())||room.awake.get(id)>Date.now())?"":p.st;
+    if(kind==="office"&&!wild&&(v.yell||v.doze||v.todo?.some(t=>t.gag))){v.yell=v.doze=0;rest(v)}   // the party is over
     if(v.todo&&!v.free&&!v.todo.moving)back(v);
     v.el.setAttribute("aria-label",p.name);v.el.title=p.name;v.el.setAttribute("aria-pressed",v.picked);v.el.classList.toggle("talk",v.picked);
     if(v.tag){const text=`<b class="clamp one">${esc(p.name)}${p.more>0?` +${p.more}`:""}</b>`;if(v.text!==text)v.tag.innerHTML=v.text=text;v.tag.classList.toggle("hot",!!p.hot)}
@@ -1187,7 +1195,7 @@ const vanish=v=>{v.el.remove();v.tag?.remove();v.ball?.remove();v.kids.forEach(c
 // Puts one person where they are now: at their own place, or somewhere on their way.
 function stand(v){
   const p=v.p,st=v.todo||v.heard&&v.free?"":v.st,cold=v.kind==="ice"&&!v.todo,gag=v.todo?.[0]?.gag||(wild&&v.kind==="office"&&!v.todo&&p.k<0&&st==="run"?"cigar":""),look=[cold,gag,st,p.doc,p.job,p.role,v.mood,JSON.stringify(cast)].join(),f=floors[v.host];
-  if(v.look!==look){v.look=look;v.el.classList.toggle("iced",cold&&!!st);for(const k of["powder","thump"])v.el.classList.toggle(k,gag===k);v.el.innerHTML=(p.doc?doctor(p.doc,st):p.off?offDuty(p.s,st):animal(p.k<0,p.role||(p.s.chat?"chat:":"")+p.s.id,st,p.job))+(v.mood?`<i class="mood${v.tag?" high":""}">${BUBBLE(v.mood)}</i>`:"")+(cold?st?CUBE:CHIPS:"")+(GAGS[gag]||"")}
+  if(v.look!==look){v.look=look;v.el.classList.toggle("iced",cold&&!!st);for(const k of["powder","row"])v.el.classList.toggle(k,gag===k);v.el.classList.toggle("slapped",v.hit>Date.now());v.el.classList.toggle("loud",LOUD.includes(v.mood)&&!v.todo?.[0]?.go);v.el.innerHTML=(p.doc?doctor(p.doc,st):p.off?offDuty(p.s,st):animal(p.k<0,p.role||(p.s.chat?"chat:":"")+p.s.id,st,p.job))+(v.mood?`<i class="mood${v.tag?" high":""}">${BUBBLE(v.mood)}</i>`:"")+(cold?st?CUBE:CHIPS:"")+(GAGS[gag]||"")}
   if(v.el.parentNode!==f.box)f.box.append(v.el,...v.tag?[v.tag]:[]);
   const svg=v.el.firstElementChild.viewBox.baseVal,at=v.now||p.at;put2(v.el,f,at,svg.width,[-(svg.width-8)/2-1,4-svg.height]);
   const seen=v.host!==room.floor&&!!v.todo&&(v.kind===room.floor||v.todo.some(t=>t.on===room.floor));v.el.classList.toggle("seen",seen);v.tag?.classList.toggle("seen",seen);v.el.classList.toggle("left",!!v.todo&&!!v.left);v.el.classList.toggle("step",!!v.todo&&!!v.todo[0]?.go&&!v.picked);
@@ -1251,8 +1259,10 @@ const NEST=c=>block(0,0,0,12,10,3,"#fff6df",shade(c,-.25),c);
 const kidsOf=id=>[...id].reduce((n,c)=>n*31+c.charCodeAt()>>>0,7)%3?1:2;
 const BABY=["....kkkkkk..|..kkbbbbbbk.|.kbbbbeebbbk|kbbbbbehebbk|kbbbbbeeebbk|kdbbbbbbppk.|.kdbbbbbbk..|.kdblblkk...|kkdbbkd.d...|kdkddk......|.kk.kk......","....kkkkkk..|..kkbbbbbbk.|.kbbbbbbbbbk|kbbbbbbbbbbk|kbbbbbkkkbbk|kdbbbbbbppk.|.kdbbbbbbk..|.kdblblkk...|kkdbbkd.d...|kdkddk......|.kk.kk......"];
 const kidArt=(s,awake)=>{const c=cast.boss!=="chain"?(pets[cast.boss]||past[cast.boss]||chain.krill).c:s.task?nightKrill:s.chat?chatKrill:(pets.krill||chain.krill).c;return scene(BABY[awake?0:1],{k:"var(--k)",b:shade(c,.25),d:shade(c,-.15),l:shade(c,.75),e:"#1b1016",h:"#ffffff",p:"#f0708c"})};
-const SIGNAL={zap:"r...r|r...r|r...r|.....|r...r",cash:"..g..|.gggg|g.g..|.ggg.|gggg.",dots:".....|.....|n.n.n|.....|.....",heart:".r.r.|rrrrr|rrrrr|.rrr.|..r..",note:"..nnn|..n.n|..n..|nnn..|nnn..",fish:".bb.b|bnbbb|bbbbb|.bb.b|.....",drop:"..b..|..b..|.bbb.|bbbbb|.bbb.",warn:"..r..|..r..|..r..|.....|..r..",pill:"...rr|..rrr|.nrr.|nnn..|nn...",sun:"y.y.y|.yyy.|yyyyy|.yyy.|y.y.y"};
-const BUBBLE=icon=>{const g=["..kkkkkkkkkkk..",".kwwwwwwwwwwwk.",...Array(7).fill("kwwwwwwwwwwwwwk"),".kwwwwwwwwwwwk.","..kkkwwkkkkkk..","....kwk........",".....k........."].map(r=>[...r]);SIGNAL[icon].split("|").forEach((r,y)=>[...r].forEach((v,x)=>{if(v!==".")g[y+3][x+5]=v}));return scene(g.map(r=>r.join("")).join("|"),{k:INK,w:"#ffffff",n:INK,r:"#e0243c",b:"#3f8fd0",y:"#e09a1c",g:"#2c7a4f"})};
+const SIGNAL={yell:"r.r.r|r.r.r|r.r.r|.....|r.r.r",up:"..g..|.ggg.|g.g.g|..g..|..g..",down:"..r..|..r..|r.r.r|.rrr.|..r..",zap:"r...r|r...r|r...r|.....|r...r",cash:"..g..|.gggg|g.g..|.ggg.|gggg.",dots:".....|.....|n.n.n|.....|.....",heart:".r.r.|rrrrr|rrrrr|.rrr.|..r..",note:"..nnn|..n.n|..n..|nnn..|nnn..",fish:".bb.b|bnbbb|bbbbb|.bb.b|.....",drop:"..b..|..b..|.bbb.|bbbbb|.bbb.",warn:"..r..|..r..|..r..|.....|..r..",pill:"...rr|..rrr|.nrr.|nnn..|nn...",sun:"y.y.y|.yyy.|yyyyy|.yyy.|y.y.y"};
+// What they shout in wild mode, each in a bubble with spikes: a star of twelve points, drawn once.
+const LOUD=["yell","cash","up","down","zap"],SPIKES=Array.from({length:15},(_,y)=>Array.from({length:19},(_,x)=>{const a=(x-9)/9.5,b=(y-7)/7.5,t=Math.abs((Math.atan2(b,a)/Math.PI*6+6)%1*2-1);return Math.hypot(a,b)<.62+.4*t}));
+const BUBBLE=icon=>{const loud=LOUD.includes(icon),g=loud?SPIKES.map((r,y)=>r.map((on,x)=>!on?".":[[0,1],[1,0],[0,-1],[-1,0]].every(([a,b])=>SPIKES[y+b]?.[x+a])?"w":"k")):["..kkkkkkkkkkk..",".kwwwwwwwwwwwk.",...Array(7).fill("kwwwwwwwwwwwwwk"),".kwwwwwwwwwwwk.","..kkkwwkkkkkk..","....kwk........",".....k........."].map(r=>[...r]);SIGNAL[icon].split("|").forEach((r,y)=>[...r].forEach((v,x)=>{if(v!==".")g[y+(loud?5:3)][x+(loud?7:5)]=v}));return scene(g.map(r=>r.join("")).join("|"),{k:INK,w:"#ffffff",n:INK,r:"#e0243c",b:"#3f8fd0",y:"#e09a1c",g:"#2c7a4f"})};
 const BALL=scene("..kkkk..|.krrwwk.|krrrwwwk|krrrwwwk|kwwwrrrk|kwwwrrrk|.kwwrrk.|..kkkk..",{k:INK,r:"#e8505b",w:"#ffffff"});
 // A place: at is where they sit or lie, via the way out of it, and hub the nearest spot on a lane.
 function placeOf(kind,n,k=-1){
@@ -1277,28 +1287,50 @@ const go=(on,path)=>({go:path.map(p=>[...p]),on}),be=(n,say,left)=>({be:n,say,le
 const homeOf=v=>placeOf(v.kind,v.p.n,v.p.k),spot=(i,j)=>({at:[i,j,0],via:[],hub:[i,j]});
 // Where a visitor stands: at the desk, on the lane behind it, or else on the lane in front.
 const beside=you=>spot(you.hub[0]+(you.at[1]>you.hub[1]?Math.round(plan().bay[0]*.15)*2:0),you.hub[1]);
-function rest(v){hush(v);v.todo=v.now=null;v.play=0;v.game="";v.mood="";v.host=v.kind;v.tired=Date.now()+(v.kind==="home"||wild?6e3:15e3)+Math.random()*(v.kind==="home"||wild?12e3:25e3);v.ball?.remove();v.ball=null;stand(v);v.kids.forEach(c=>{if(v.kind!==room.floor||!lively()){c.now=c.nest;c.path=null}baby(v,c)})}
+const mad=v=>!!wild&&v.kind==="office";   // wild mode is for the office only
+function rest(v){hush(v);v.todo=v.now=null;v.play=0;v.game="";v.mood="";v.host=v.kind;v.tired=Date.now()+(v.kind==="home"?6e3:mad(v)?500:15e3)+Math.random()*(v.kind==="home"?12e3:mad(v)?4e3:25e3);v.ball?.remove();v.ball=null;stand(v);v.kids.forEach(c=>{if(v.kind!==room.floor||!lively()){c.now=c.nest;c.path=null}baby(v,c)})}
 // Someone is needed at work: straight back to the desk.
 function back(v){const p=homeOf(v),[i,j]=v.now||p.at,b=plan().bay[1],r=Math.max(0,Math.min(floors[v.kind].rows,Math.round(j/b)));v.mood="";v.todo=[go(v.kind,[...route(v.kind,{hub:[i,r*b+(r&&r<floors[v.kind].rows?1:5)]},p),...into(p)])];v.todo.moving=true}
+// Any place on the lanes of the chosen floor.
+const some=()=>{const f=floors[room.floor],b=plan().bay,r=1+Math.floor(Math.random()*f.rows);return spot(Math.floor(Math.random()*f.cols)*b[0]+Math.round(b[0]/4)*2,r*b[1]+(r<f.rows?1:5))};
 // One more gets up. What they do depends on the floor, and on who else has time.
-function liven(){
+function liven(){oneUp();if(wild)oneUp()}
+function oneUp(){
   const kind=room.floor,f=floors[kind];if(!lively()||kind==="ice"||!f.u)return;
-  const l=[...f.people.values()],free=l.filter(v=>v.free&&!v.todo&&!v.play&&!v.picked&&!v.heard),v=any(free.filter(v=>v.tired<Date.now()));
-  if(!v||l.filter(v=>v.todo||v.play).length>=(innerWidth<=600?3:6))return;
+  const l=[...f.people.values()];if(wild&&kind==="office"&&mayhem(l))return;
+  const free=l.filter(v=>v.free&&!v.todo&&!v.play&&!v.picked&&!v.heard),v=any(free.filter(v=>v.tired<Date.now()));
+  if(!v||l.filter(v=>v.todo||v.play).length>=(innerWidth<=600?3:6)*(mad(v)?2:1))return;
   const me=homeOf(v),b=plan().bay,trip=(to,...then)=>{v.now=[...me.at];v.trail=[];v.todo=[go(kind,[...out(me),...route(kind,me,to),...into(to)]),...then,go(kind,[...out(to),...route(kind,to,me),...into(me)])]};
   if(kind==="home")return outing(v,free,l);
-  const others=free.filter(o=>o!==v&&o.p.s.id!==v.p.s.id),near=any(others),what=any(kind==="ward"?["walk",...near?["chat"]:[]]:wild?["powder","cigar","cash","powder",...near?["thump"]:[]]:["drink","walk",...near?["chat","chat","chat"]:[]]);
-  const some=()=>{const r=1+Math.floor(Math.random()*f.rows);return spot(Math.floor(Math.random()*f.cols)*b[0]+Math.round(b[0]/4)*2,r*b[1]+(r<f.rows?1:5))};
+  const others=free.filter(o=>o!==v&&o.p.s.id!==v.p.s.id),near=any(others),what=any(kind==="ward"?["walk",...near?["chat"]:[]]:wild?["powder","cigar","cash","powder",...near?["row","row","row"]:[]]:["drink","walk",...near?["chat","chat","chat"]:[]]);
   if(what==="powder"){   // to the glass table, and back to the desk by a long way round, four times as fast
     const bar=spot(24,b[1]+1),far=some();trip(bar,{...be(46,()=>"",true),gag:what});v.todo[v.todo.length-1]={...go(kind,[...out(bar),...route(kind,bar,far),...route(kind,far,me),...into(me)]),fast:4}}
-  else if(what==="cigar"||what==="cash")trip(some(),{...be(90,n=>what==="cash"&&n%24<14?"cash":"",false),gag:what});
-  else if(what==="thump")trip(beside(homeOf(near)),{...chat(near,84,k=>n=>Math.floor(n/7)%2===k?"note":"",homeOf(near).at[1]>homeOf(near).hub[1]),gag:what});
+  else if(what==="cigar"||what==="cash")trip(some(),{...be(70,n=>n%14<9?LOUD[(n/14|0)%LOUD.length]:"",false),gag:what});
+  else if(what==="row")trip(beside(homeOf(near)),{...chat(near,96,k=>n=>(n/6|0)%2===k||n%24<8?LOUD[((n/12|0)+k*2)%LOUD.length]:"",homeOf(near).at[1]>homeOf(near).hub[1]),gag:what});   // both at the top of their voice
   else if(what==="drink")trip(spot(24,b[1]+1),be(30,n=>n<22&&n>4?"drop":"",true));
   else if(what==="walk")trip(some(),be(24,n=>n>6&&n<20?v.id.length%2?"note":"sun":"",Math.random()<.5));
   else{   // a visit. The other one stays in place.
     const you=homeOf(near),side=you.hub[0]>40?-1:1;
     trip(kind==="ward"?spot(you.hub[0]+30*side,you.hub[1]):beside(you),chat(near,84,k=>small(v,k),kind==="ward"?side>0:you.at[1]>you.hub[1]))}
   stand(v)}
+// Wild mode: the boss slaps an agent who dozes off, chases one round the office, or gives a speech from the desk.
+// This also takes a boss away from work for a few seconds, but never one who needs the owner. False if nobody has time.
+function mayhem(l){
+  const ready=o=>!o.todo&&!o.heard&&!o.picked&&!o.p.hot&&(o.free||o.p.st==="run"),what=any(["slap","slap","chase","speech","","",""]);
+  if(!what||l.some(o=>o.todo?.some(t=>t.gag===what)))return false;
+  const bosses=l.filter(o=>o.p.k<0&&ready(o)),of=v=>bosses.find(o=>o.p.s.id===v.p.s.id),v=any(what==="speech"?bosses:l.filter(o=>o.p.k>=0&&o.free&&ready(o)&&of(o)));if(!v)return false;
+  const boss=of(v),me=homeOf(boss),you=homeOf(v);
+  const off=(o,...todo)=>{o.yell=0;o.mood="";o.now=[...homeOf(o).at];o.trail=[];o.todo=todo;o.todo.moving=true;stand(o)};
+  if(what==="speech"){
+    off(boss,{be:80,left:false,gag:what,say:n=>{if(n%16===0)l.forEach(o=>{if(o!==boss&&ready(o)){o.yell=9;o.word=any(LOUD)}});return n%16>7?LOUD[(n>>4)%LOUD.length]:""}});boss.now[2]=14;stand(boss)}
+  else if(what==="slap"){
+    const at=beside(you),wake=n=>{if(n===12){v.doze=0;v.st="";v.hit=Date.now()+1200;v.mood="zap";v.yell=0;stand(v)}else if(n===2){v.mood="";v.yell=9;v.word="yell";stand(v)}return""};
+    v.doze=Date.now()+15e3;v.yell=0;v.mood="";v.st="rest";stand(v);
+    off(boss,be(22,n=>n<14?"yell":"",false),go("office",[...out(me),...route("office",me,at),...into(at)]),{be:20,left:you.at[1]>you.hub[1],gag:what,say:wake},{be:8,say:()=>"yell"},go("office",[...out(at),...route("office",at,me),...into(me)]))}
+  else{
+    const a=some(),b=some(),run=o=>go("office",[...out(o),...route("office",o,a),...route("office",a,b),...route("office",b,o),...into(o)]);
+    off(v,{...run(you),fast:3});off(boss,be(7,()=>"yell",false),{...run(me),fast:3,cry:"yell"})}
+  return true}
 // Small talk, by turns.
 const small=(v,k)=>n=>Math.floor(n/14)%2===k&&n%14>2?SMALL[(Math.floor(n/14)+k+v.id.length)%SMALL.length]:"";
 // At home they go to the park: with the little ones, to meet a neighbour, or the little ones go alone while the
@@ -1316,10 +1348,16 @@ const chat=(o,n,talk,left)=>({be:n,left,with:o,say(k){if(floors[o.kind].people.g
 const hush=v=>{const o=v.todo?.[0]?.with;if(o){o.heard=false;o.mood="";stand(o)}};
 const SMALL=["dots","fish","dots","heart","note"];
 // Everything that walks goes on by two steps, ten times a second.
+// Wild mode: one shouts across the room, and another shouts back. Never those who need the owner.
+function roar(){
+  const l=[...floors.office.people.values()].filter(v=>!v.todo&&!v.heard&&!v.picked&&!v.p.hot&&(v.free||v.p.st==="run"));
+  l.forEach(v=>{if(!v.yell)return;v.yell--;const now=v.yell&&v.yell<9?v.word:"";if(now!==v.mood){v.mood=now;stand(v)}});
+  const quiet=l.filter(v=>!v.yell);if(quiet.length<2||Math.random()>.35)return;
+  const a=any(quiet),b=any(quiet.filter(v=>v!==a));a.yell=9;b.yell=16;a.word=any(LOUD);b.word=any(LOUD)}
 function tick(){
-  if(!lively())return;const busy=new Set();
+  if(!lively())return;const busy=new Set();if(wild&&room.floor==="office")roar();
   for(const[kind,f]of Object.entries(floors))f.people.forEach(v=>{
-    if(v.todo&&!v.picked){for(let n=v.todo[0]?.fast||(v.todo.moving?2:1);n--&&v.todo;)onward(v);stand(v)}
+    if(v.todo&&!v.picked){for(let n=v.todo[0]?.fast||(v.todo.moving||mad(v)&&v.todo[0]?.go?2:1);n--&&v.todo;)onward(v);stand(v)}
     if(v.todo?.moving){busy.add(v.host);v.todo.forEach(t=>t.on&&busy.add(t.on))}
     if(kind==="home"&&kind===room.floor&&v.host===kind)children(v)});
   for(const[k,f]of Object.entries(floors))f.el.classList.toggle("busy",busy.has(k))}
@@ -1327,7 +1365,7 @@ function onward(v){
   const t=v.todo[0];if(!t)return rest(v);
   if(t.go){
     if(v.host!==t.on||!v.now){v.host=t.on;v.now=[...t.go[0]]}
-    const to=t.go[0];if(!to){v.todo.shift();return}if(t.fast)v.mood="zap";
+    const to=t.go[0];if(!to){v.todo.shift();return}if(t.fast)v.mood=t.cry||"zap";
     const[i,j]=v.now,a=Math.max(-2,Math.min(2,to[0]-i)),b=Math.max(-2,Math.min(2,to[1]-j));if(a!==b)v.left=a<b;
     v.now=[i+a,j+b,to[2]];v.trail?.push(v.now);if(v.now[0]===to[0]&&v.now[1]===to[1])t.go.shift();if(!t.go.length)v.todo.shift()}
   else if(t.until){if(t.until()||--t.be<0)v.todo.shift()}
@@ -1525,7 +1563,7 @@ document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target
 const run=(c)=>`<div class="line"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${T("複製","Copy")}</button></div>`;
 const box=([title,body])=>`<div class="card plain"><h3>${title}</h3>${body}</div>`,list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 // The latest version. Keep it the same as in agent_monitor.py and CHANGELOG.md, and these lines short.
-const VERSION="0.16.0",NEWS=[["手機上面 24 個鐘、7 日、30 日三個掣終於 work。更新之後，熄咗 Claude app 再開返先生效。","The buttons for 24 hours, 7 days and 30 days now work on a phone. Close and reopen the Claude app after updating."],["屋企少咗間房，中間變咗公園。冰底嘅蝦會結成冰磚，撳佢就爆冰醒返。","The homes make room for a park. Whoever lies under the ice freezes into a block, and breaks out when you pick them."],["「設定」多咗搞笑版：華爾街式派對。預設熄咗。","Settings has a wild mode: a Wall Street party in the office. It is off unless you turn it on."]];
+const VERSION="0.17.0",NEWS=[["搞笑版癲咗：個個互相大嗌，邊個 agent 瞌眼瞓，老細就行過去摑醒佢。喺「設定」開，預設熄咗。","Wild mode went wilder: everyone shouts, and a boss slaps any agent that dozes off. Turn it on under Settings."],["想介紹俾朋友？而家有個示範網站，唔使裝嘢。","Want to show a friend? There is now a demo website with nothing to install."],["手機上面 24 個鐘、7 日、30 日三個掣終於 work。更新之後，熄咗 Claude app 再開返先生效。","The buttons for 24 hours, 7 days and 30 days now work on a phone. Close and reopen the Claude app after updating."]];
 $("mark").textContent="Krilltown "+VERSION;
 $("news").innerHTML=box([T(`${VERSION} 版有乜新嘢`,`What's new in ${VERSION}`),`<ul>${NEWS.map(x=>`<li>${T(...x)}</li>`).join("")}</ul><p><a href="https://github.com/IsMoNgai/krilltown/blob/main/CHANGELOG.md">${T("睇晒所有版本","See every version")}</a></p>`]);
 $("steps").innerHTML=[
@@ -1561,7 +1599,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy
   try{await navigator.clipboard.writeText(b.dataset.copy||b.dataset[document.documentElement.dataset.show]);b.innerHTML=T("已複製","Copied")}catch{b.innerHTML=T("請手動複製","Copy it by hand")}});
 const link=(id,on)=>$(id).innerHTML=on?T("已連接","Connected"):T("未連接","Not connected");link("s-link",false);link("c-link",false);
 // Five pages in one file, chosen by the part of the address after #.
-{const views=document.querySelectorAll("[data-view]"),tabs=document.querySelectorAll("#nav a"),show=first=>{const h=location.hash.slice(1),v=[...views].some(x=>x.dataset.view===h)?h:"dashboard";
+{const views=document.querySelectorAll("[data-view]"),tabs=document.querySelectorAll("#nav a"),show=first=>{const h=location.hash.slice(1),v=[...views].some(x=>x.dataset.view===h)?h:SHOWROOM&&!h?"office":"dashboard";
   views.forEach(x=>x.hidden=x.dataset.view!==v);tabs.forEach(x=>x.hash==="#"+v?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));v==="office"?$("o-head").after($("try")):$("needs").before($("try"));$("o-card").hidden=true;letGo();closeBite();document.body.classList.remove("near");drawOffice();if(!first)scrollTo(0,0)};
 addEventListener("hashchange",()=>show());show(true)}
 // Pictures for the tabs on a phone.
@@ -1616,6 +1654,7 @@ setInterval(drawChats,60000);
 })();
 (async()=>{
   const mcp=await window.claude?.use("mcp");
+  if(!mcp&&SHOWROOM)return tryOut(true);
   if(!mcp){$("title").innerHTML=T("未連接到 Claude","Not connected to Claude");tried=true;drawTry();note("s-note",["喺 claude.ai 或者 Claude app 登入之後開呢頁，先讀到資料。","Open this page signed in, on claude.ai or in the Claude app, to load your data."]);note("c-note");$("hint").hidden=false;return}
   const watch=(server,tool,input,ok,bad)=>{try{return mcp.watchTool(server,tool,input,ev=>{let same;
     if(ev.type==="data"){try{same=ok(read(ev),ev)}catch{bad({code:"unreadable"})}}else if(ev.type==="error")bad(ev.error||{});if(!same)hero()},{refetchInterval:30000,cache:{staleTime:15000}})}catch(e){bad(e)}};

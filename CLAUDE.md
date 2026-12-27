@@ -11,6 +11,8 @@ The project was called Claude agents dashboard until 0.8.0. Keep these inner nam
 - `stop_hook.py`: run by Claude Code before each tool call, only if the owner allowed it. It stops work that was fired.
 - `start.bat`: opens the live page on Windows. `setup.bat` calls it with `--setup`.
 - `CHANGELOG.md`: what each version brought. The version is also in `README.md`, and `VERSION` in `agent_monitor.py` and `index.html`, where `NEWS` holds up to three lines about it; `tests/test_version.py` fails if they differ. A pushed tag such as `v0.4.0` makes a GitHub release.
+- `demo.gif`: the film at the top of `README.md`, made by `python tests/film.py`. Make it again when the town looks different.
+- `.nojekyll`: lets GitHub Pages serve `index.html` from `main` as it is, as the public demo.
 - `tests/`: `sample.py` holds made-up records. Never use real ones in tests, screenshots or examples.
 
 ## Checks
@@ -87,7 +89,7 @@ Results on GitHub can be read without signing in, 60 times an hour: `https://api
 - `rounds()` sends one doctor at a time to a boss of its own project, the worst health first. The little ones at home (`children()`, `baby()`) are only for fun: never count them, and say so where they are explained.
 - The home floor is a park with a path around it. `lots()` places small houses along the two back edges, `homeAt()` says where each one lives and how they get out, and `village()` draws it all: a house for everyone at home and at least three, then hammocks, before the floor grows. `park()` lists the places to play, with where the grown-ups stand (`me`) and where a little one runs (`legs`). `outing()` picks one place for one family at a time, and `around()` finds the way along the path. To add a place, add it to `park()` and draw it in `village()`.
 - Under the ice everyone is in a block of ice (`CUBE`), which grows from their feet each time the floor is chosen. Picking them breaks it (`CHIPS`). They are never frozen anywhere else.
-- `wild` is a joke for adults, and off unless the owner turns it on: `GAGS` and a glass table in the office. Keep it to those who are free, and a cigar for bosses at work. Never show it at home, in the hospital, in the example or in the pictures of the README, and never let it hide who needs the owner.
+- `wild` is a joke for adults, and off unless the owner turns it on: `GAGS`, a glass table and cash in the air, in the office only (`mad()`). Nobody sleeps, `roar()` lets them shout at each other, and in `mayhem()` a boss slaps an agent who dozes off, chases one or gives a speech. Agents at work stay at their desks. A boss at work, with a cigar, may leave for a few seconds, but never one who needs the owner. Never show it at home, in the hospital, in the example or in the pictures of the README, and never let it hide who needs the owner.
 - The town has one boss for each project, never one for each conversation: `bosses()` joins them by `bossOf()`, and `lead` is the conversation that speaks. A chat without a project has its own. The dashboard page still shows every conversation. Agents keep their real id in `key`, because that is what gets stopped. `halt()` stops every conversation of a project that is at work, and the shark says how many first.
 - `shifts()` gives each scheduled task a boss, except one for a single time that is done. The local page cannot read them. The page cannot pause a task, so the shark refuses and says where to do it.
 - `floorOf()` says where everyone is. A project is in the office for a day after its last message (`atDesk()`), then in `#homes`, and in `#cave` once it has rested longer than `mayRest()` allows: two weeks, or what the owner chose in `PACE`. A task that is on stays at home between two runs, however rare they are. A paused one goes under the ice after two missed runs (`beat()`) and at least a week.
@@ -121,6 +123,7 @@ Results on GitHub can be read without signing in, 60 times an hour: `https://api
 - `Monitor.overview()` adds up the chosen period and the one before it, and is kept for 20 seconds. The size of a usage limit is not in the records: `limit` is what was used when it was last hit, dropped once more has been used without a stop. Never show it as the real limit.
 - `overview()` spends at most `READ_FOR` seconds on records it has not read, says `partial`, and carries on at the next call.
 - `example()` holds made-up work for newcomers. While `S.demo` is on, nothing may be saved, synced or redrawn from live data. If a field is added to a session, add it there too.
+- The public demo is this same page on GitHub Pages, or with `?demo` after its address: `SHOWROOM` opens `example()` in the office at once. Whatever is on `main` is live there within minutes. Keep it made up, without `wild`, and good to look at: it is the first thing newcomers see.
 - `alertNew()` sends pop-ups on the local page only, and only for changes seen while the page is open.
 
 ## Ranking, ratings and Start

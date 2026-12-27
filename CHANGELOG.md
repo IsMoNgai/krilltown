@@ -2,6 +2,16 @@
 
 The newest version is at the top. Versions are numbered `major.minor.patch`: patch for fixes, minor for new features, major when you have to set something up again. Until 1.0.0, some parts have not been tried on every system; see [Limits](https://github.com/IsMoNgai/krilltown/blob/main/README.md#limits).
 
+## 0.17.0 (2026-12-28)
+
+### Added
+- [A demo in your browser](https://ismongai.github.io/krilltown/), with nothing to install and made-up work.
+- Wild mode is now a whole trading floor. Everyone shouts at each other, nobody sleeps for long, and cash rains down. A boss slaps any agent that dozes off, chases one round the office, or gives a speech from the desk while the others cheer.
+
+### Changed
+- The README starts with the demo and a short film.
+- The example has more agents with different jobs.
+
 ## 0.16.0 (2026-12-28)
 
 Close and reopen the Claude app after updating, and start the live page again if you use it.

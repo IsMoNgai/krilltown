@@ -260,6 +260,40 @@ def check_sync(browser):
     return problems
 
 
+def check_demo(browser, out):
+    """The public demo must show the town at once, to anyone, and keep nothing."""
+    problems = []
+    for name, width in (("computer", 1280), ("phone", 390)):
+        page = browser.new_context(viewport={"width": width, "height": 900}, locale="en-US").new_page()
+        page.set_default_timeout(8000)
+        page.on("pageerror", lambda error, name=name: problems.append(f"demo, {name}: {error}"))
+        page.goto((ROOT / "index.html").as_uri() + "?demo")
+        page.locator("#office .who").first.wait_for()
+        link, crew = page.locator("#try a").get_attribute("href"), page.locator("#office [data-who*='/']").count()
+        if "github.com" not in link or "Leave" in page.locator("#try").inner_text() or crew < 4:
+            problems.append(f"demo, {name}: it should show a busy office and lead to the project, not {link} with {crew} agents")
+        if page.locator("#floors [data-floor]").evaluate_all("l=>l.some(b=>/ 0$/.test(b.innerText.trim()))"):
+            problems.append(f"demo, {name}: nobody lives on one of the floors")
+        page.locator("#gear").click()
+        if page.locator("#wild").is_visible() or not page.locator("#sky").is_visible():
+            problems.append(f"demo, {name}: Settings should be there, without wild mode")
+        page.locator("#taker-sub").click()
+        page.locator("#gear").click()
+        page.screenshot(path=str(out / f"demo-{name}.png"))
+        for view in ("dashboard", "doctor", "help"):
+            page.evaluate("view=>location.hash=view", view)
+            page.wait_for_timeout(200)
+            if page.evaluate("document.documentElement.scrollWidth>innerWidth"):
+                problems.append(f"demo, {name}: the {view} page is wider than the screen")
+        if page.evaluate("/sub|example/.test(localStorage.getItem('book'))"):
+            problems.append(f"demo, {name}: it left something behind")
+        page.goto((ROOT / "index.html").as_uri())
+        if page.locator("#town").is_visible() or page.locator("#try a").count():
+            problems.append(f"demo, {name}: only the demo should open in the office")
+        page.context.close()
+    return problems
+
+
 def check_crowd(browser, agents, out):
     """The office must grow with the bosses, keep everyone at their place, and stay easy to use."""
     problems, own = [], agents["sessions"]
@@ -505,11 +539,6 @@ def check_life(browser, agents, out):
         page.locator("#office [data-who='project:sample-album']").wait_for()
         page.wait_for_timeout(2500)
         page.locator("#town").screenshot(path=str(out / f"life-{name}-stairs.png"))
-    wild = visit("wild", 1100, book={"l:wild": [1, "on"]})
-    wait(wild, "in wild mode someone should visit the glass table", """()=>document.querySelector("#office .powder .gag")""")
-    wild.locator("#town").screenshot(path=str(out / "life-computer-wild.png"))
-    wait(wild, "in wild mode they should leave the table and run back to the desk", """()=>document.querySelector("#office .step .mood")&&!document.querySelector("#office .powder")""")
-    wild.context.close()
     page = pages["computer"]
     busy = page.locator("#office .who:has(svg.run,svg.warn)").evaluate_all("l=>l.map(e=>e.dataset.who)")
     before = page.evaluate(where)
@@ -552,6 +581,18 @@ def check_life(browser, agents, out):
     if before != page.evaluate(where):
         problems.append("life: nobody should move for those who asked for less movement")
     page.context.close()
+    wild = visit("wild", 1100, book={"l:wild": [1, "on"]})
+    wait(wild, "in wild mode someone should visit the glass table", """()=>document.querySelector("#office .powder .gag")""")
+    wild.locator("#town").screenshot(path=str(out / "life-computer-wild.png"))
+    guest = wild.locator("#office .powder").first.get_attribute("data-who")
+    wait(wild, "in wild mode they should leave the table again", "()=>!document.querySelector(`#office .powder[data-who='%s']`)" % guest)
+    wait(wild, "in wild mode they should shout at each other", """()=>document.querySelectorAll("#office .who.loud .mood").length>1""")
+    wait(wild, "a boss should come for whoever dozes off", """()=>document.querySelector("#office .hand")&&document.querySelector("#office svg.rest,#office .slapped")""")
+    wait(wild, "and slap them awake", """()=>document.querySelector("#office .slapped")""")
+    wait(wild, "in wild mode nobody should sleep on", """()=>!document.querySelector("#office svg.rest")""")
+    if wild.locator("#office .who.step:has(svg.warn),#office .who.loud:has(svg.warn)").count():
+        problems.append("life: whoever needs the owner should stay out of wild mode")
+    wild.context.close()
     return problems
 
 
@@ -974,7 +1015,7 @@ def main():
         jobs.update(local=pool.submit(check_live, check_local, out), sync=pool.submit(check_live, check_sync),
                     crowd=pool.submit(check_live, check_crowd, agents, out), markup=pool.submit(check_live, check_markup, agents),
                     life=pool.submit(check_live, check_life, agents, out), ice=pool.submit(check_live, check_thaw, agents, out),
-                    did=pool.submit(check_live, check_did, out))
+                    did=pool.submit(check_live, check_did, out), demo=pool.submit(check_live, check_demo, out))
         for name, job in jobs.items():
             try:
                 problems += job.result()

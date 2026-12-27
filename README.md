@@ -1,23 +1,34 @@
 # Krilltown
 
-See what your Claude agents are doing, as a pixel art ocean. Krill in suits are the bosses. The plankton around them, such as diatoms, copepods and water fleas, are the agents they spawn.
+**Your Claude agents, as a pixel art town under the sea.** See who is at work, who is waiting for you, and which projects you forgot.
 
-![The office, with sample data](office.png)
+### [▶ Try the demo in your browser](https://ismongai.github.io/krilltown/)
 
-*The pictures show sample data. The dashboard speaks Cantonese and English. It was called Claude agents dashboard until version 0.8.0.*
+Nothing to install and no account. Everyone in the demo is made up.
 
-**Latest version: 0.16.0.** See [what's new](CHANGELOG.md).
+[![The office at work, a park where those who have finished play, and old projects frozen in blocks of ice](demo.gif)](https://ismongai.github.io/krilltown/)
+
+## Why have a town?
+
+- **You see who needs you.** Work that waits for your answer, or has gone quiet, comes first.
+- **No project gets lost.** Finished ones walk home. Those you leave for weeks freeze under the ice, and once a week the town asks who should wake up.
+- **You see where your tokens go.** Every project has a doctor shrimp that finds costly habits in your own records and suggests a fix.
+- **It stays with you.** On your computer it is one page and one Python file, with no packages and no account. It reads your records there and sends them nowhere.
+
+Krill in suits are the bosses, one for each project. The plankton around them, such as diatoms, copepods and water fleas, are the agents they spawn. It speaks English and Cantonese, and it is free and open source.
 
 ## Try it in a minute
 
-You need [Python 3](https://www.python.org/downloads/). On this page choose **Code**, then **Download ZIP**, and unzip it.
+You need [Python 3](https://www.python.org/downloads/). On [the project's page](https://github.com/IsMoNgai/krilltown) choose **Code**, then **Download ZIP**, and unzip it.
 
 - **Windows:** double-click `start.bat`.
 - **Mac or Linux:** open a terminal in the folder and run `python3 agent_monitor.py`.
 
-Your browser opens a live page with the Claude Code work on this computer. There is nothing to install and your records stay on your computer. If you have not used Claude Code yet, choose **Show an example**.
+Your browser opens a live page with the Claude Code work on this computer, in every project. If you have not used Claude Code yet, choose **Show an example**.
 
 To see it in the Claude app, on your phone, or with your scheduled tasks and chats, continue with [Set up](#set-up).
+
+**Latest version: 0.17.0.** See [what's new](CHANGELOG.md). If you like the town, a star helps others find it. If something is wrong, [tell us](https://github.com/IsMoNgai/krilltown/issues).
 
 ## What you can do
 
@@ -29,7 +40,7 @@ To see it in the Claude app, on your phone, or with your scheduled tasks and cha
 | **Characters** | Who is who in the food chain |
 | **Help** | How to connect, what the characters mean, and fixes |
 
-**Settings**, at the top of every page, holds the language, day or night, and who stops the work: a shark or, if you find that too much, a submarine. It also has a **wild mode** with adult humour, a cartoon Wall Street party in the office. It is off unless you turn it on.
+**Settings**, at the top of every page, holds the language, day or night, and who stops the work: a shark or, if you find that too much, a submarine. It also has a **wild mode** with adult humour, which turns the office into a cartoon Wall Street trading floor. It is off unless you turn it on.
 
 ### Dashboard
 
@@ -41,6 +52,8 @@ To see it in the Claude app, on your phone, or with your scheduled tasks and cha
 - **Start**, on the live page, opens a new conversation in the Claude desktop app with the text already typed in. You press send.
 
 ### Office
+
+![The office, with sample data](office.png)
 
 Each project has one boss here, who speaks for all its conversations, and each scheduled task has a blue one. There are six small offices, and more are added when you have more bosses, up to 20 on a computer and 12 on a phone. Bosses sit with up to four of their agents (two on a phone), and anyone who does not fit is counted.
 
@@ -101,6 +114,7 @@ Every agent has a job, judged from its type, task and tools: checker, planner, r
 | `index.html` | The dashboard page, published as a private Claude artifact |
 | `agent_monitor.py` | Reads Claude Code's records on this computer and passes them to the dashboard. Standard library only, and it never changes the records |
 | `CHANGELOG.md` | What each version brought |
+| `demo.gif`, `office.png`, `town.png`, `screenshot.png` | The pictures on this page, made from sample data |
 | `.claude/skills/project-doctor/` | The `/project-doctor` check-up. Setup copies it to `~/.claude/skills` so it works in every project |
 | `start.bat` | Windows: double-click to open the live page |
 | `setup.bat` | Windows: double-click to connect `agent_monitor.py` to the Claude desktop app |
@@ -198,7 +212,7 @@ python tests/preview.py
 python tests/check_private.py
 ```
 
-The preview needs Playwright: `pip install playwright`, then `playwright install chromium`. Without that browser it uses an installed Chrome. GitHub runs all three checks on every push and keeps the pictures.
+The preview needs Playwright: `pip install playwright`, then `playwright install chromium`. Without that browser it uses an installed Chrome. `python tests/film.py`, which also needs `pip install pillow`, makes the film at the top of this page. GitHub runs all three checks on every push and keeps the pictures.
 
 ## Credits
 
@@ -215,4 +229,4 @@ The text uses [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font) by Ta
 
 [MIT](LICENSE). You may use, change and share it, also commercially, as long as you keep the copyright and licence notice.
 
-Krilltown is an independent project. It is not made or endorsed by Anthropic.
+Krilltown is an independent project. It is not made or endorsed by Anthropic. It was called Claude agents dashboard until version 0.8.0.
