@@ -389,6 +389,18 @@ class MonitorTest(unittest.TestCase):
             sample.user(20, "Go on"), sample.assistant(9, sample.text("a"), usage=(0, 900000, 0, 0))]))
         self.assertEqual(agent_monitor.Monitor(self.root).snapshot(24)["overview"]["usage"]["limit"], 0)
 
+    def test_thirty_days_bring_the_shorter_periods_for_the_phone(self):
+        sample.write_other(self.root)
+        monitor = agent_monitor.Monitor(self.root)
+        month = monitor.snapshot(720)
+        self.assertEqual(monitor.snapshot(24)["periods"], {})
+        for hours in (24, 168, 720):
+            data = monitor.snapshot(hours)
+            self.assertEqual(month["periods"][hours], data["overview"])
+            teams = {s["id"]: s["teams"][hours] for s in month["sessions"]}
+            for session in data["sessions"]:
+                self.assertEqual(teams[session["id"]], session["team"])
+
     def test_ranking_counts_the_whole_team_in_the_period(self):
         session = agent_monitor.Monitor(self.root).snapshot(24)["sessions"][0]
         self.assertEqual(session["team"]["agents"], 5)

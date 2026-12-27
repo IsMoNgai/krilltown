@@ -70,6 +70,10 @@ def check_local(browser, out):
             problems.append("local: the example should ask about one task, and show its last answers")
         page.locator("#did-list [data-did=yes]").click()
         cards.locator("[data-fire]:visible").first.click()
+        for days, name in ((30, "30 days"), (1, "24 hours"), (7, "7 days")):
+            page.locator(f"#range [data-days='{days}']").click()
+            if name not in page.locator("#overview").inner_text():
+                problems.append(f"example: the button for {name} does nothing")
         page.locator("[data-try='']").click()
         if cards.count() or page.evaluate("/example/.test(localStorage.getItem('book'))"):
             problems.append("local: the example left something behind")
@@ -173,6 +177,21 @@ def check_sync(browser):
                     page.wait_for_function(test, arg=value, timeout=8000)
                 except Error:
                     problems.append(f"sync: {what} did not reach {name}")
+        # The period on the phone is its own choice: it must answer at once, whatever the computer shows.
+        # Only the reports may be missing there, because they never leave the computer.
+        for _ in range(100):
+            if len((db.get("phone/summary") or {}).get("overs") or {}) == 3:
+                break
+            phone.wait_for_timeout(100)
+        phone.wait_for_timeout(500)
+        look = """d=>{if(d)document.querySelector(`#range [data-days='${d}']`).click();
+            return[...document.querySelectorAll("#overview,#ranking,#projects")].map(e=>e.innerText).join(" ").replace(/Report: .*\\s*/g,"")+document.querySelectorAll("#c-list article").length}"""
+        for days, name in ((30, "30 days"), (1, "24 hours"), (7, "7 days")):
+            seen = phone.evaluate(look, days)
+            app.locator(f"#range [data-days='{days}']").click()
+            app.wait_for_function("name=>document.getElementById('overview').innerText.includes(name)", arg=name)
+            if name not in seen or seen != app.evaluate(look, 0):
+                problems.append(f"sync: the button for {name} on a phone should show at once what the computer shows")
         phone.evaluate("location.hash='#office'")
         for place in ("#homes [data-who='project:sample-album']", "#cave [data-who='project:sample-camp']"):
             phone.locator(place).wait_for(state="attached")
@@ -214,6 +233,10 @@ def check_sync(browser):
         phone.locator("#sky-night").evaluate("b=>b.click()")
         local.locator("#boss-lobster").evaluate("b=>b.click()")         # at the same time, on another device
         everywhere("night", "()=>document.documentElement.style.colorScheme==='dark'", None)
+        phone.locator("#wild-on").evaluate("b=>b.click()")
+        everywhere("wild mode", "()=>document.getElementById('wild-on').getAttribute('aria-pressed')==='true'", None)
+        local.locator("#wild-off").evaluate("b=>b.click()")
+        everywhere("the end of wild mode", "()=>document.getElementById('wild-off').getAttribute('aria-pressed')==='true'", None)
         app.locator("#taker-sub").evaluate("b=>b.click()")
         everywhere("the submarine", "()=>document.getElementById('shark').hidden&&!document.getElementById('sub').hidden", None)
         phone.locator("#taker-shark").evaluate("b=>b.click()")
@@ -297,6 +320,18 @@ def check_crowd(browser, agents, out):
             if page.locator("#office .who[aria-pressed=true]").get_attribute("data-who") != f"project:boss-{i}":
                 problems.append(f"crowd, {name}: picking boss {i} got someone else")
             page.keyboard.press("Escape")
+        page.locator("#floors [data-floor=home]").click()
+        for count in (1, 7, 30):                    # at home, each has a place of their own round the park, or is named below it
+            page.evaluate("crowd=>feed(crowd)", {**agents, "sessions": [], "resting": {"more": 0, "list": [
+                {"id": f"home-{i}", "title": "Old work", "project": f"home-{i}", "cwd": "", "last": page.evaluate("Date.now()/1000") - 2 * 86400 - i, "count": 2} for i in range(count)]}})
+            beds = page.locator("#homes .who[data-who^='project:']").evaluate_all("l=>l.map(e=>e.style.getPropertyValue('--x')+' '+e.style.getPropertyValue('--y'))")
+            named = page.locator("#o-more").inner_text() if len(beds) < count else ""
+            if len(set(beds)) != len(beds) or len(beds) < min(count, 7) or len(beds) < count and str(count - len(beds)) not in named:
+                problems.append(f"crowd, {name}: {count} projects at home, but {len(set(beds))} places and this below them: {named[:60]!r}")
+            if named and page.evaluate("()=>{const[a,b]=['o-more','shark'].map(id=>document.getElementById(id).getBoundingClientRect());return a.bottom>b.top&&a.left<b.right}"):
+                problems.append(f"crowd, {name}: the shark covers the names of those who do not fit")
+            page.locator("#town").screenshot(path=str(out / f"homes-{name}-{count}.png"))
+        page.locator("#floors [data-floor=office]").click()
         page.evaluate("crowd=>feed(crowd)", crowd(5))
         page.evaluate("location.hash='dashboard'")
         page.wait_for_timeout(200)
@@ -448,8 +483,10 @@ def check_life(browser, agents, out):
     problems, online = [], '{type:"data",result:{payload:%s}}' % json.dumps(agents)
     where = """()=>Object.fromEntries([...document.querySelectorAll(".iso .who,.iso .kid")].map((e,n)=>[e.dataset.who||"kid"+n,[e.parentNode.id,e.style.getPropertyValue("--x"),e.style.getPropertyValue("--y")].join()]))"""
 
-    def visit(name, width, still="no-preference"):
+    def visit(name, width, still="no-preference", book=None):
         page = browser.new_context(viewport={"width": width, "height": 1000}, locale="en-US", reduced_motion=still).new_page()
+        if book:
+            page.add_init_script("localStorage.setItem('book',%s)" % json.dumps(json.dumps(book)))
         page.set_default_timeout(30000)
         page.on("pageerror", lambda error: problems.append(f"life, {name}: {error}"))
         page.add_init_script(FAKE % ("[]", "[]", online))
@@ -468,6 +505,11 @@ def check_life(browser, agents, out):
         page.locator("#office [data-who='project:sample-album']").wait_for()
         page.wait_for_timeout(2500)
         page.locator("#town").screenshot(path=str(out / f"life-{name}-stairs.png"))
+    wild = visit("wild", 1100, book={"l:wild": [1, "on"]})
+    wait(wild, "in wild mode someone should visit the glass table", """()=>document.querySelector("#office .powder .gag")""")
+    wild.locator("#town").screenshot(path=str(out / "life-computer-wild.png"))
+    wait(wild, "in wild mode they should leave the table and run back to the desk", """()=>document.querySelector("#office .step .mood")&&!document.querySelector("#office .powder")""")
+    wild.context.close()
     page = pages["computer"]
     busy = page.locator("#office .who:has(svg.run,svg.warn)").evaluate_all("l=>l.map(e=>e.dataset.who)")
     before = page.evaluate(where)
@@ -489,6 +531,13 @@ def check_life(browser, agents, out):
         wait(page, f"the little ones should play on the {name}", """()=>document.querySelector("#homes .kid.step")""")
         page.locator("#town").screenshot(path=str(out / f"life-{name}-home.png"))
         page.locator("#floors [data-floor=ice]").click()
+        if page.locator("#cave .who").count() != page.locator("#cave .iced .cube").count() or page.locator(".iso .cube").count() != page.locator("#cave .cube").count():
+            problems.append(f"life, {name}: everyone under the ice, and nobody else, should be in a block of ice")
+        page.locator("#cave .who").first.click()
+        if page.locator("#cave .chips").count() != 1 or page.locator("#cave .cube").count() != page.locator("#cave .who").count() - 1:
+            problems.append(f"life, {name}: the ice should break around whoever is picked")
+        page.keyboard.press("Escape")
+        page.wait_for_function("()=>!document.querySelector('#cave .chips')")
         before = page.evaluate(where)
         page.wait_for_timeout(2000)
         if any(before[who] != at for who, at in page.evaluate(where).items() if at.startswith("cave")):
@@ -555,7 +604,10 @@ def check_thaw(browser, agents, out):
         problems.append(f"ice: at most three should be asked about, not {asked(page)}")
     page.locator("#t-list [data-nap=sleep]").first.click()
     page.reload()
-    page.locator("#t-list article").first.wait_for()
+    try:
+        page.wait_for_function("()=>document.querySelectorAll('#t-list article').length===2")
+    except Error:
+        pass
     if asked(page).count(",") != 1 or page.locator("#t-list article").count() != 2:
         problems.append("ice: an answer should count towards the three of that week")
     page.context.close()
@@ -717,8 +769,8 @@ def check_look(look, online, drawn, out):
                 page.locator("#gear").click()
                 page.wait_for_timeout(200)
                 problems += [f"{name}/settings: {wrong}" for wrong in page.evaluate(SIGNS) + (page.evaluate(PHONE) if width <= 600 else [])]
-                if page.locator("#settings button[aria-pressed=true]:visible").count() != 3:
-                    problems.append(f"{name}: Settings should show the language, who stops the work and the time of day")
+                if page.locator("#settings button[aria-pressed=true]:visible").count() != 4:
+                    problems.append(f"{name}: Settings should show the language, who stops the work, wild mode and the time of day")
                 page.screenshot(path=str(out / f"{name}-settings.png"))
                 page.locator("#gear").click()
                 if page.locator("#settings").is_visible():
@@ -808,7 +860,16 @@ def check_look(look, online, drawn, out):
                 if seat.count() or page.evaluate("window.stopped"):
                     problems.append(f"{name}: finished work should be eaten without a stop")
                 page.locator("#fired [data-hire]").first.evaluate("b=>b.click()")
+                if page.locator(".iso .gag").count():
+                    problems.append(f"{name}: wild mode should be off for those who have not asked for it")
                 page.locator("#gear").click()
+                page.locator("#wild-on").click()
+                page.locator("#office .gag").first.wait_for(state="attached")
+                if page.locator("#homes .gag,#cave .gag,#ward .gag").count():
+                    problems.append(f"{name}: wild mode belongs in the office only, never where the little ones are")
+                page.locator("#wild-off").click()
+                if page.locator(".iso .gag").count():
+                    problems.append(f"{name}: wild mode should stop when it is turned off")
                 page.locator("#taker-sub").click()
                 if page.locator("#shark").is_visible():
                     problems.append(f"{name}: the submarine should come instead of the shark, not next to it")
