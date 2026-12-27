@@ -264,11 +264,16 @@ def check_demo(browser, out):
     """The public demo must show the town at once, to anyone, and keep nothing."""
     problems = []
     for name, width in (("computer", 1280), ("phone", 390)):
-        page = browser.new_context(viewport={"width": width, "height": 900}, locale="en-US").new_page()
+        page = browser.new_context(viewport={"width": width, "height": 700}, locale="en-US").new_page()
         page.set_default_timeout(8000)
         page.on("pageerror", lambda error, name=name: problems.append(f"demo, {name}: {error}"))
         page.goto((ROOT / "index.html").as_uri() + "?demo")
         page.locator("#office .who").first.wait_for()
+        page.wait_for_timeout(300)
+        page.screenshot(path=str(out / f"demo-{name}.png"))
+        middle = page.evaluate("()=>{const l=[...document.querySelectorAll('#office .who')].map(e=>e.getBoundingClientRect());return l.filter(b=>b.top>0&&b.bottom<innerHeight).length/l.length}")
+        if middle < .6:
+            problems.append(f"demo, {name}: only {middle:.0%} of the office is on the first screen")
         link, crew = page.locator("#try a").get_attribute("href"), page.locator("#office [data-who*='/']").count()
         if "github.com" not in link or "Leave" in page.locator("#try").inner_text() or crew < 4:
             problems.append(f"demo, {name}: it should show a busy office and lead to the project, not {link} with {crew} agents")
@@ -279,7 +284,6 @@ def check_demo(browser, out):
             problems.append(f"demo, {name}: Settings should be there, without wild mode")
         page.locator("#taker-sub").click()
         page.locator("#gear").click()
-        page.screenshot(path=str(out / f"demo-{name}.png"))
         for view in ("dashboard", "doctor", "help"):
             page.evaluate("view=>location.hash=view", view)
             page.wait_for_timeout(200)

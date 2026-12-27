@@ -2,6 +2,11 @@
 
 The newest version is at the top. Versions are numbered `major.minor.patch`: patch for fixes, minor for new features, major when you have to set something up again. Until 1.0.0, some parts have not been tried on every system; see [Limits](https://github.com/IsMoNgai/krilltown/blob/main/README.md#limits).
 
+## 0.17.1 (2026-12-28)
+
+### Fixed
+- On a laptop the demo opened with the town below the edge of the screen. It now starts at the town.
+
 ## 0.17.0 (2026-12-28)
 
 ### Added

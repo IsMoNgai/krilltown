@@ -28,7 +28,7 @@ Your browser opens a live page with the Claude Code work on this computer, in ev
 
 To see it in the Claude app, on your phone, or with your scheduled tasks and chats, continue with [Set up](#set-up).
 
-**Latest version: 0.17.0.** See [what's new](CHANGELOG.md). If you like the town, a star helps others find it. If something is wrong, [tell us](https://github.com/IsMoNgai/krilltown/issues).
+**Latest version: 0.17.1.** See [what's new](CHANGELOG.md). If you like the town, a star helps others find it. If something is wrong, [tell us](https://github.com/IsMoNgai/krilltown/issues).
 
 ## What you can do
 

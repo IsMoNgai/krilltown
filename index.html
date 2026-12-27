@@ -1563,7 +1563,7 @@ document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target
 const run=(c)=>`<div class="line"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${T("複製","Copy")}</button></div>`;
 const box=([title,body])=>`<div class="card plain"><h3>${title}</h3>${body}</div>`,list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 // The latest version. Keep it the same as in agent_monitor.py and CHANGELOG.md, and these lines short.
-const VERSION="0.17.0",NEWS=[["搞笑版癲咗：個個互相大嗌，邊個 agent 瞌眼瞓，老細就行過去摑醒佢。喺「設定」開，預設熄咗。","Wild mode went wilder: everyone shouts, and a boss slaps any agent that dozes off. Turn it on under Settings."],["想介紹俾朋友？而家有個示範網站，唔使裝嘢。","Want to show a friend? There is now a demo website with nothing to install."],["手機上面 24 個鐘、7 日、30 日三個掣終於 work。更新之後，熄咗 Claude app 再開返先生效。","The buttons for 24 hours, 7 days and 30 days now work on a phone. Close and reopen the Claude app after updating."]];
+const VERSION="0.17.1",NEWS=[["搞笑版癲咗：個個互相大嗌，邊個 agent 瞌眼瞓，老細就行過去摑醒佢。喺「設定」開，預設熄咗。","Wild mode went wilder: everyone shouts, and a boss slaps any agent that dozes off. Turn it on under Settings."],["想介紹俾朋友？而家有個示範網站，唔使裝嘢。","Want to show a friend? There is now a demo website with nothing to install."],["手機上面 24 個鐘、7 日、30 日三個掣終於 work。更新之後，熄咗 Claude app 再開返先生效。","The buttons for 24 hours, 7 days and 30 days now work on a phone. Close and reopen the Claude app after updating."]];
 $("mark").textContent="Krilltown "+VERSION;
 $("news").innerHTML=box([T(`${VERSION} 版有乜新嘢`,`What's new in ${VERSION}`),`<ul>${NEWS.map(x=>`<li>${T(...x)}</li>`).join("")}</ul><p><a href="https://github.com/IsMoNgai/krilltown/blob/main/CHANGELOG.md">${T("睇晒所有版本","See every version")}</a></p>`]);
 $("steps").innerHTML=[
@@ -1654,7 +1654,7 @@ setInterval(drawChats,60000);
 })();
 (async()=>{
   const mcp=await window.claude?.use("mcp");
-  if(!mcp&&SHOWROOM)return tryOut(true);
+  if(!mcp&&SHOWROOM){tryOut(true);if(!location.hash&&innerWidth>600&&innerHeight<1000)scrollTo(0,$("try").getBoundingClientRect().top+scrollY-12);return}   // on a laptop, start at the town and not at the sea above it
   if(!mcp){$("title").innerHTML=T("未連接到 Claude","Not connected to Claude");tried=true;drawTry();note("s-note",["喺 claude.ai 或者 Claude app 登入之後開呢頁，先讀到資料。","Open this page signed in, on claude.ai or in the Claude app, to load your data."]);note("c-note");$("hint").hidden=false;return}
   const watch=(server,tool,input,ok,bad)=>{try{return mcp.watchTool(server,tool,input,ev=>{let same;
     if(ev.type==="data"){try{same=ok(read(ev),ev)}catch{bad({code:"unreadable"})}}else if(ev.type==="error")bad(ev.error||{});if(!same)hero()},{refetchInterval:30000,cache:{staleTime:15000}})}catch(e){bad(e)}};
